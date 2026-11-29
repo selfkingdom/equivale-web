@@ -1,5 +1,11 @@
 # Diario de desarrollo
 
+## 2026-11-29 · Perfil oficial en «Compartir en X»
+
+- **Implementado:** la versión 5.16.1 atribuye el texto de compartir a `@equivaleweb`.
+- **Probado:** sintaxis de cinco scripts y comprobación del texto del enlace generado por el botón.
+- **Aprobado:** Jorge pidió subir a la web el cambio de atribución.
+
 ## 2026-11-29 · Desglose de duraciones en el conversor
 
 - **Implementado:** la versión 5.16.0 desglosa en años las equivalencias de gasto anual a partir de 365 días. [Arquitectura](arquitectura.md)

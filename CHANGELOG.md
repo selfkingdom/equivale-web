@@ -1,5 +1,9 @@
 # Historial de versiones
 
+## 5.16.1 · 29 de noviembre de 2026
+
+- Atribuye el texto de «Compartir en X» al perfil oficial `@equivaleweb`.
+
 ## 5.16.0 · 29 de noviembre de 2026
 
 - Conserva la equivalencia principal en días. El desglose usa años de 365 días, días, horas y minutos a partir de un año.
