@@ -1,6 +1,8 @@
 # Historial de versiones
 
-## Sin publicar
+## 5.16.0 · 29 de noviembre de 2026
+
+- Conserva la equivalencia principal en días. El desglose usa años de 365 días, días, horas y minutos a partir de un año.
 
 ### 5.15.0
 

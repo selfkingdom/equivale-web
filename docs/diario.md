@@ -1,5 +1,11 @@
 # Diario de desarrollo
 
+## 2026-11-29 · Desglose de duraciones en el conversor
+
+- **Implementado:** la versión 5.16.0 desglosa en años las equivalencias de gasto anual a partir de 365 días. [Arquitectura](arquitectura.md)
+- **Probado:** sintaxis de cinco scripts y desglose de 364, 365, 366, 730 y 1.776,45 días aproximados.
+- **Aprobado:** Jorge autorizó hacer el commit, subir a main y publicar el cambio del conversor y su documentación.
+
 ## 2026-11-27 · Privacidad y analítica de la 5.15.0
 
 - **Implementado:** apartado bilingüe de privacidad en el HTML local, reconstruido a partir del contenido descrito en el plan previo.

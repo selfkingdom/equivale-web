@@ -4,7 +4,7 @@
 
 ## Flujos de la aplicación
 
-- **Conversor.** Normaliza el importe de entrada y aplica la unidad en euros. Divide por el coste de referencia o, para gasto anual, por el importe diario calculado con 365 días. Muestra alcance y fuente. Genera una tarjeta PNG en Canvas y prepara texto para WhatsApp, X y Substack.
+- **Conversor.** Normaliza el importe de entrada y aplica la unidad en euros. Divide por el coste de referencia o, para gasto anual, por el importe diario calculado con 365 días. Conserva el resultado principal en días y desglosa en años de 365 días, días, horas y minutos a partir de un año. Muestra alcance y fuente. Genera una tarjeta PNG en Canvas y prepara texto para WhatsApp, X y Substack.
 - **Histórico.** Combina catálogos del conversor con series adicionales. Busca y filtra observaciones y dibuja barras mediante el DOM. El ajuste habitual es `importe nominal × IPC de octubre de 2026 / IPC del año de referencia`. Algunas fichas ya traen el importe ajustado. Las notas por observación describen fuentes y aproximaciones.
 - **Adivina.** Semilla determinista por fecha de `Europe/Madrid`. Guarda la partida y la cola de estadísticas opcionales en `localStorage`. El generador v3 se usa desde el 22 de noviembre de 2026. La versión del generador es independiente de la versión de la web.
 - **Idioma.** Detecta el idioma del navegador. La interfaz inglesa conserva parte de los conceptos, notas y formatos en español.
