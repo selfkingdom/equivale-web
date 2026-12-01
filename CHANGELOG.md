@@ -1,5 +1,9 @@
 # Historial de versiones
 
+## 5.17.0 · 1 de diciembre de 2026
+
+- Renombra «Edificios» a «Inversiones» y añade cinco referencias de centros de datos al conversor y al histórico.
+
 ## 5.16.1 · 29 de noviembre de 2026
 
 - Atribuye el texto de «Compartir en X» al perfil oficial `@equivaleweb`.
