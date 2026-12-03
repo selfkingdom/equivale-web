@@ -1,5 +1,12 @@
 # Historial de versiones
 
+## 5.19.0 · 3 de diciembre de 2026
+
+- Prioriza la liquidación anual del gasto público en el Histórico. Incorpora las obligaciones reconocidas de la IGAE para 2021–2025 y conserva el presupuesto como respaldo cuando falta un cierre comparable.
+- Añade «Ejecutado», con presupuesto inicial, gasto ejecutado y diferencia para el total estatal y once políticas. Se puede consultar por año o por partida presupuestaria. Las diferencias por encima del presupuesto aparecen en rojo y las que quedan por debajo, en verde.
+- Corrige el solapamiento de cifras y texto en la tarjeta PNG del conversor.
+- Añade «Compartir en X» al resultado de Adivina, disponible también en ordenador.
+
 ## 5.18.0 · 3 de diciembre de 2026
 
 - Añade «Comparador» entre Equivale e Histórico. Compara dos referencias del catálogo y muestra sus importes y fuentes. El selector de año aparece cuando hay varias observaciones.

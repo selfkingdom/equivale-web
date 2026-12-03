@@ -1,5 +1,11 @@
 # Diario de desarrollo
 
+## 2026-12-03 · Equivale 5.19.0
+
+- **Implementado:** prioridad a la ejecución en el Histórico, pestaña Ejecutado con ambas vistas y diferencias por color, corrección de la tarjeta PNG y botón de X de Adivina.
+- **Probado:** Chrome en escritorio, a 360 píxeles y en inglés. Se comprobaron filtros, importes, colores, tarjeta PNG y texto preparado por Adivina para X.
+- **Aprobado:** Jorge pidió publicar todos los cambios de la web. [Historial](../CHANGELOG.md)
+
 ## 2026-12-03 · Comparador
 
 - **Implementado:** pestaña Comparador con dos referencias, importes nominales y fuentes, en la versión 5.18.0.
