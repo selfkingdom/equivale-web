@@ -1,5 +1,11 @@
 # Diario de desarrollo
 
+## 2026-12-03 · Comparador
+
+- **Implementado:** pestaña Comparador con dos referencias, importes nominales y fuentes, en la versión 5.18.0.
+- **Probado:** ejemplo IVA 2025 y F-110, cambio de año y ocultación del selector con una única observación.
+- **Aprobado:** tras revisar el prototipo y el ajuste, Jorge pidió implementarlo. [Arquitectura](arquitectura.md)
+
 ## 2026-11-29 · Perfil oficial en «Compartir en X»
 
 - **Implementado:** la versión 5.16.1 atribuye el texto de compartir a `@equivaleweb`.

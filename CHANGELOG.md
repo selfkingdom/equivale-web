@@ -1,5 +1,9 @@
 # Historial de versiones
 
+## 5.18.0 · 3 de diciembre de 2026
+
+- Añade «Comparador» entre Equivale e Histórico. Compara dos referencias del catálogo y muestra sus importes y fuentes. El selector de año aparece cuando hay varias observaciones.
+
 ## 5.17.0 · 1 de diciembre de 2026
 
 - Renombra «Edificios» a «Inversiones» y añade cinco referencias de centros de datos al conversor y al histórico.

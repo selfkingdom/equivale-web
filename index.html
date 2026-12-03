@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="equivale-version" content="5.17.0">
+  <meta name="equivale-version" content="5.18.0">
   <meta name="theme-color" content="#f7f7f4">
   <link rel="canonical" href="https://equivale.net/">
   <meta name="description" content="Convierte cualquier cantidad en gasto público, inversiones, bienes y eventos. Una cifra, una comparación.">
@@ -54,7 +54,7 @@
     h1{font-size:clamp(30px,4.3vw,43px);line-height:1.07;letter-spacing:-.067em;font-weight:840;max-width:760px;margin:8px auto 8px}
     h1 em{font-style:normal;color:var(--green-2)}
     .intro p{color:var(--muted);margin:0 auto;max-width:650px;font-size:14px;line-height:1.38}
-    .top-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:700px;margin:16px auto 0}
+    .top-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:780px;margin:16px auto 0}
     .top-tab{min-height:42px;background:#f8faf7;border:1.5px solid var(--border);border-radius:11px;color:var(--text);font-size:14px;font-weight:760;cursor:pointer;padding:8px 12px;transition:.15s}
     .top-tab.active{background:var(--green);border-color:var(--green);color:#fff}
     .top-tab:hover{border-color:#8fb49a}
@@ -63,6 +63,19 @@
     .panel.active{display:block}
     .card{background:var(--white);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow)}
     .calculator{padding:18px 22px 0}
+    .compare-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .compare-side{min-width:0;padding:14px;border:1px solid var(--border);border-radius:13px;background:#f8faf7}
+    .compare-side h3{margin:0 0 12px;font-size:16px}
+    .compare-period{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:10px}
+    .compare-period:has(.compare-year:not([hidden])){grid-template-columns:minmax(0,1fr) 100px}
+    .compare-period select{padding-left:9px;padding-right:20px}
+    .compare-amount{margin:12px 0 4px;color:var(--green);font-size:clamp(20px,4vw,27px);font-weight:800;overflow-wrap:anywhere}
+    .compare-source{color:var(--muted);font-size:12px;line-height:1.55}
+    .compare-source summary{cursor:pointer}
+    .compare-source a{color:var(--green)}
+    .compare-method{padding:0 12px;text-align:center;color:var(--muted);font-size:12px;line-height:1.55}
+    #panel-comparador .answer-unit{overflow-wrap:anywhere}
+    @media(max-width:599px){.compare-controls{grid-template-columns:1fr}}
     .field + .field{margin-top:14px}
     .field-label{display:block;margin-bottom:6px;font-size:13px;font-weight:750}
     .amount-wrap{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:10px}
@@ -176,10 +189,9 @@
     #panel-historico .hist-stack-bar .bar{width:100%;border-radius:0;flex-shrink:0;min-height:0}
     #panel-historico .hist-stack-bar .bar:not(:first-child){box-shadow:inset 0 -1px 0 rgba(255,255,255,.8)}
     @media(max-width:820px){#panel-historico .historico-controls{grid-template-rows:auto}#panel-historico .hist-stack-options{grid-column:1/-1;grid-row:auto}#panel-historico .historico-controls .fullrow{grid-column:1/-1;grid-row:auto}}
-      .top-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
     .nav-right{display:flex;align-items:center;gap:12px}.lang-switch{height:30px;width:auto;font-size:11px;padding:0 5px;background:transparent;border:1px solid var(--border);border-radius:7px}
     .quiz-wrap{padding:22px;max-width:720px;margin:0 auto}.quiz-head{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;font-weight:650;color:var(--muted);margin-top:20px}.quiz-count{color:var(--green)}.quiz-progress{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0 24px}.quiz-progress span{height:6px;border-radius:6px;background:#e7ebe5}.quiz-progress .filled{background:var(--green-2)}.quiz-type{font-size:10px;font-weight:800;color:var(--green);text-transform:uppercase;letter-spacing:.11em}.quiz-question{font-size:clamp(20px,3.5vw,28px);letter-spacing:-.035em;line-height:1.32;margin:7px 0 20px;outline:none}.quiz-options{display:grid;gap:9px}.quiz-option{display:flex;align-items:center;gap:12px;text-align:left;width:100%;border:1.5px solid var(--border);background:#fafbf9;border-radius:12px;padding:12px 14px;color:var(--text);font-size:18px;font-weight:740;cursor:pointer;min-height:55px}.quiz-option:hover{border-color:#83ac91;background:#edf5ec}.quiz-letter{font-size:13px;font-weight:800;display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--border);border-radius:50%;color:var(--green);background:white;flex:none}.quiz-option:focus-visible,.quiz-share:focus-visible{outline:3px solid #9dd6a9;outline-offset:2px}.quiz-small{font-size:12px;line-height:1.5;color:var(--muted);margin:10px 0 0;overflow-wrap:anywhere}.quiz-score{background:var(--green);border-radius:15px;color:white;text-align:center;padding:20px 12px;font-size:14px;font-weight:650}.quiz-score-number{font-size:56px;line-height:1.1;font-weight:850;letter-spacing:-.07em;color:var(--lime)}.quiz-score-dots{font-size:18px;letter-spacing:2px;margin-top:12px}.quiz-review-heading{font-size:18px;letter-spacing:-.02em;margin:24px 0 10px;outline:none}.quiz-review{border:1px solid var(--border);border-left:4px solid #bd625a;border-radius:10px;padding:12px;margin:9px 0;background:#fcfdfb}.quiz-review.correct{border-left-color:var(--green-2)}.quiz-review-title{font-size:14px;font-weight:750;line-height:1.4}.quiz-answer{font-size:13px;font-weight:700;margin:7px 0;color:#a23c35}.quiz-review.correct .quiz-answer{color:var(--green)}.quiz-sources{display:flex;gap:15px;font-size:11px;color:var(--green);margin-top:7px}.quiz-share{background:var(--green);color:white;border:0;border-radius:999px;padding:10px 18px;font-weight:750;cursor:pointer;margin-top:15px}.collab{border-top:1px solid var(--border);padding-top:18px;margin-top:22px}.collab h3{margin:0 0 7px;font-size:18px;letter-spacing:-.035em}.collab p{font-size:13px;color:var(--muted);line-height:1.5;margin:5px 0}.collab-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.collab-links a{font-size:13px;font-weight:700;text-decoration:none;padding:9px 14px;border:1px solid var(--border);border-radius:999px;display:inline-block;color:var(--green);background:#f8faf7}.collab-links:empty{display:none}
-    @media(max-width:699px){.top-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-tag{display:none}.quiz-wrap{padding:16px}.quiz-question{font-size:21px}.quiz-option{font-size:16px}}
+    @media(max-width:699px){.top-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}.top-tab{grid-column:span 2}.top-tab:nth-child(n+4){grid-column:span 3}.nav-tag{display:none}.quiz-wrap{padding:16px}.quiz-question{font-size:21px}.quiz-option{font-size:16px}}
 
 
     /* v5.7: controles táctiles, sin desbordamiento horizontal de toda la página. */
@@ -223,6 +235,7 @@
       <p>Introduce un importe y descubre a qué equivale en gasto público, inversiones, bienes y eventos.</p>
       <div class="top-tabs" role="tablist" aria-label="Secciones principales">
         <button class="top-tab active" data-panel="equivale" role="tab" aria-selected="true">Equivale</button>
+        <button id="tab-comparador" class="top-tab" data-panel="comparador" role="tab" aria-controls="panel-comparador" aria-selected="false">Comparador</button>
         <button class="top-tab" data-panel="historico" role="tab" aria-selected="false">Histórico</button>
         <button class="top-tab" data-panel="adivina" role="tab" aria-selected="false">Adivina</button>
         <button class="top-tab" data-panel="contacto" role="tab" aria-selected="false">Contacto</button>
@@ -277,6 +290,65 @@
           <p class="small-print">La versión principal mantiene la lógica ya aprobada: gasto público en días de referencia y el resto de categorías por número de equivalencias. Los eventos marcados con * están ajustados por inflación cuando se indica.</p>
         </div>
       </details>
+    </section>
+
+    <section id="panel-comparador" class="panel" role="tabpanel" aria-labelledby="tab-comparador">
+      <div class="card">
+        <div class="calculator">
+          <h2 class="section-title" id="compare-title">Comparador</h2>
+          <p class="section-sub" id="compare-intro">Elige dos referencias del catálogo y comprueba cuántas veces cabe el importe de la derecha en el de la izquierda.</p>
+          <div class="compare-controls">
+            <section class="compare-side" data-compare-side="base" aria-labelledby="compare-base-title">
+              <h3 id="compare-base-title">Importe de partida</h3>
+              <label class="field-label" for="compare-base-group">Categoría</label>
+              <select id="compare-base-group"></select>
+              <div class="compare-period">
+                <div>
+                  <label class="field-label" for="compare-base-series">Concepto</label>
+                  <select id="compare-base-series"></select>
+                </div>
+                <div class="compare-year" hidden>
+                  <label class="field-label" for="compare-base-year">Año</label>
+                  <select id="compare-base-year"></select>
+                </div>
+              </div>
+              <p class="compare-amount" id="compare-base-amount"></p>
+              <details class="compare-source">
+                <summary>Fuente y alcance</summary>
+                <p id="compare-base-note"></p>
+                <a id="compare-base-source" target="_blank" rel="noopener noreferrer">Consultar fuente</a>
+              </details>
+            </section>
+            <section class="compare-side" data-compare-side="reference" aria-labelledby="compare-reference-title">
+              <h3 id="compare-reference-title">Referencia de comparación</h3>
+              <label class="field-label" for="compare-reference-group">Categoría</label>
+              <select id="compare-reference-group"></select>
+              <div class="compare-period">
+                <div>
+                  <label class="field-label" for="compare-reference-series">Concepto</label>
+                  <select id="compare-reference-series"></select>
+                </div>
+                <div class="compare-year" hidden>
+                  <label class="field-label" for="compare-reference-year">Año</label>
+                  <select id="compare-reference-year"></select>
+                </div>
+              </div>
+              <p class="compare-amount" id="compare-reference-amount"></p>
+              <details class="compare-source">
+                <summary>Fuente y alcance</summary>
+                <p id="compare-reference-note"></p>
+                <a id="compare-reference-source" target="_blank" rel="noopener noreferrer">Consultar fuente</a>
+              </details>
+            </section>
+          </div>
+        </div>
+        <div class="answer" aria-live="polite" aria-atomic="true">
+          <p class="answer-caption" id="compare-caption">Equivalencia aproximada</p>
+          <p class="answer-value"><span id="compare-result"></span> <span class="answer-unit" id="compare-result-unit"></span></p>
+          <p class="answer-detail" id="compare-formula"></p>
+        </div>
+      </div>
+      <p class="compare-method" id="compare-method">Importes nominales de cada año, sin ajuste por inflación. La equivalencia compara magnitudes.</p>
     </section>
 
     <section id="panel-historico" class="panel" aria-label="Histórico comparativo">
@@ -620,10 +692,91 @@
   // Las fichas del conversor se mantienen, incluso cuando su perímetro es distinto del PGE consolidado.
   for(const key of Object.keys(catalogSeries('publico'))){HISTORICO.publico.series[key].nombre+=' · referencia del conversor';}
   const topTabs = Array.from(document.querySelectorAll('.top-tab'));
-  const panels = {equivale:document.getElementById('panel-equivale'),historico:document.getElementById('panel-historico'),adivina:document.getElementById('panel-adivina'),contacto:document.getElementById('panel-contacto')};
+  const panels = Object.fromEntries(topTabs.map(tab=>[tab.dataset.panel, document.getElementById(`panel-${tab.dataset.panel}`)]));
   topTabs.forEach(btn=>btn.addEventListener('click',()=>{const key=btn.dataset.panel; topTabs.forEach(b=>{const a=b===btn; b.classList.toggle('active',a); b.setAttribute('aria-selected',String(a));}); Object.entries(panels).forEach(([k,el])=>el.classList.toggle('active',k===key));}));
+  if(location.hash==='#comparador') document.getElementById('tab-comparador').click();
   const amountInput=document.getElementById('amount'), unitSelect=document.getElementById('unit'), referenceSelect=document.getElementById('reference'), categoryButtons=Array.from(document.querySelectorAll('.category')), resultEl=document.getElementById('result'), resultUnitEl=document.getElementById('result-unit'), breakdownEl=document.getElementById('breakdown'), errorEl=document.getElementById('amount-error'), sourceValue=document.getElementById('source-value'), sourceExplanation=document.getElementById('source-explanation'), sourceLink=document.getElementById('source-link'), shareStatus=document.getElementById('share-status');
   const es2=new Intl.NumberFormat('es-ES',{maximumFractionDigits:2,minimumFractionDigits:2}), esc=new Intl.NumberFormat('es-ES',{maximumFractionDigits:2}), esi=new Intl.NumberFormat('es-ES',{maximumFractionDigits:0});
+  function initComparator(){
+    const root=panels.comparador;
+    const get=id=>document.getElementById(`compare-${id}`);
+    const number=new Intl.NumberFormat(UI_LANG==='en'?'en-GB':'es-ES',{maximumFractionDigits:2});
+    const money=value=>ui(`${number.format(value)} M€`, `€${number.format(value)}m`);
+    const labels={
+      impuestos:ui('Impuestos','Taxes'),
+      publico:ui('Gasto público','Public spending'),
+      edificios:ui('Inversiones','Investments'),
+      bienes:ui('Bienes','Goods'),
+      eventos:ui('Eventos','Events'),
+    };
+    const catalog=Object.fromEntries(Object.entries(HISTORICO).map(([group,{series}])=>[
+      group,Object.fromEntries(Object.entries(series).flatMap(([key,{nombre,puntos}])=>{
+        const options=puntos.filter(point=>Number.isFinite(point.nominal)&&point.nominal>0);
+        return options.length?[[key,{nombre,puntos:options}]]:[];
+      })),
+    ]).filter(([,series])=>Object.keys(series).length));
+    const setOptions=(select,options,value)=>{
+      select.replaceChildren(...options.map(([key,label])=>new Option(label,key)));
+      if(options.some(([key])=>key===value)) select.value=value;
+    };
+    function setupSide(side,initialGroup,initialSeries,initialYear){
+      const group=get(`${side}-group`), concept=get(`${side}-series`), year=get(`${side}-year`);
+      const series=()=>catalog[group.value][concept.value];
+      const updateYears=(preferredYear)=>{
+        const years=series().puntos.map(point=>point.anio).sort((a,b)=>Number(b)-Number(a));
+        setOptions(year,years.map(value=>[value,value]),preferredYear);
+        year.disabled=years.length===1;
+        year.parentElement.hidden=year.disabled;
+      };
+      const updateConcepts=(preferredConcept,preferredYear)=>{
+        const concepts=Object.entries(catalog[group.value]).sort((a,b)=>a[1].nombre.localeCompare(b[1].nombre,'es'));
+        setOptions(concept,concepts.map(([key,{nombre}])=>[key,nombre]),preferredConcept);
+        updateYears(preferredYear);
+      };
+      setOptions(group,Object.keys(catalog).map(key=>[key,labels[key]]),initialGroup);
+      updateConcepts(initialSeries,initialYear);
+      group.addEventListener('change',()=>{updateConcepts(); renderComparison();});
+      concept.addEventListener('change',()=>{updateYears(year.value); renderComparison();});
+      year.addEventListener('change',renderComparison);
+      return ()=>{
+        const {nombre,puntos}=series();
+        const point=puntos.find(point=>point.anio===year.value);
+        get(`${side}-amount`).textContent=money(point.nominal);
+        get(`${side}-note`).textContent=[point.tipo,point.nota].filter(Boolean).join(' · ');
+        const source=get(`${side}-source`);
+        source.hidden=!point.fuente;
+        if(point.fuente) source.href=point.fuente;
+        return {nombre,nominal:point.nominal};
+      };
+    }
+    const base=setupSide('base','impuestos','iva','2025');
+    const reference=setupSide('reference','bienes','f110','2019');
+    function renderComparison(){
+      const left=base(), right=reference();
+      const ratio=left.nominal/right.nominal;
+      get('result').textContent=ratio<.005?`<${number.format(.01)}`:number.format(ratio);
+      get('result-unit').textContent=`× ${right.nombre}`;
+      get('formula').textContent=`${left.nombre} · ${money(left.nominal)} ÷ ${money(right.nominal)}`;
+    }
+    if(UI_LANG==='en'){
+      document.getElementById('tab-comparador').textContent='Compare';
+      for(const [id,label] of Object.entries({
+        title:'Compare',
+        intro:'Choose two references to see how many times the amount on the right fits into the amount on the left.',
+        'base-title':'Starting amount',
+        'reference-title':'Comparison reference',
+        caption:'Approximate equivalent',
+        method:'Nominal amounts from each year, without adjusting for inflation. This compares the scale of the amounts.',
+      })) get(id).textContent=label;
+      for(const [field,label] of Object.entries({group:'Category',series:'Concept',year:'Year'})){
+        for(const element of root.querySelectorAll(`label[for$="-${field}"]`)) element.textContent=label;
+      }
+      for(const item of root.querySelectorAll('.compare-source summary')) item.textContent='Source and scope';
+      for(const link of root.querySelectorAll('.compare-source a')) link.textContent='View source';
+    }
+    renderComparison();
+  }
+  initComparator();
   let currentCategory='publico';
   function parseSpanishNumber(input){ let s=String(input).trim().replace(/\s/g,'').replace(/€/g,''); if(!s||/[^\d.,]/.test(s)) return NaN; const comma=s.lastIndexOf(','), dot=s.lastIndexOf('.'); if(comma!==-1&&dot!==-1){ const sep=comma>dot?',':'.'; const group=sep===','?'.':','; s=s.split(group).join(''); if(sep===',') s=s.replace(',','.'); } else if(comma!==-1){ if((s.match(/,/g)||[]).length>1) return NaN; s=s.replace(',','.'); } else if(dot!==-1){ if(/^\d{1,3}(\.\d{3})+$/.test(s)) s=s.replace(/\./g,''); else if((s.match(/\./g)||[]).length>1) return NaN; } const n=Number(s); return Number.isFinite(n)&&n>=0?n:NaN; }
   function humanDuration(days){
