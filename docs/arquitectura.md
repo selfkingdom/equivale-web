@@ -1,6 +1,6 @@
 # Arquitectura técnica
 
-[index.html](../index.html) reúne HTML, CSS, JavaScript nativo, datos y metadatos SEO. El repositorio carece de framework, compilación, dependencias instalables, código de servidor, CI y pruebas automatizadas.
+[index.html](../index.html) reúne HTML, CSS, JavaScript nativo, datos y metadatos SEO. El repositorio carece de framework, compilación, dependencias instalables y código de servidor. Incluye un validador de datos sin dependencias ([scripts/validar-datos.mjs](../scripts/validar-datos.mjs)), sus pruebas y un flujo de GitHub Actions que solo comprueba ([validar-datos.yml](../.github/workflows/validar-datos.yml)).
 
 ## Flujos de la aplicación
 
