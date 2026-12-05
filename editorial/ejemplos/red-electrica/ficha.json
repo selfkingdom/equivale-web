@@ -1,0 +1,28 @@
+{
+  "titulo": "inversión prevista en la red de transporte eléctrico hasta 2030",
+  "importe": 17143000000,
+  "contexto": "BOE del 26/11.",
+  "fuente": "BOE-A-2026-24895, apartado III. Coste de inversión previsto para todo el plan. https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24895",
+  "enlace": "https://equivale.net/",
+  "comparaciones": [
+    {
+      "nombre": "pensiones contributivas",
+      "unidad": "anual",
+      "coste": 203560000000,
+      "fuente": "Estimación de Equivale: nómina de octubre de 2026 (14.540 M€) × 14, dividida entre 365 para obtener el coste diario. https://www.inclusion.gob.es/es/w/la-pension-media-del-sistema-de-la-seguridad-social-alcanza-los-1.376-1-euros-en-octubre-un-4-6-mas-alta-que-hace-un-ano"
+    },
+    {
+      "nombre": "la inversión en la reforma del Bernabéu",
+      "nombreX": "la reforma del Bernabéu",
+      "unidad": "veces",
+      "coste": 1407700000,
+      "fuente": "Inversión acumulada en la remodelación (1.407,7 M€), comunicada por el Real Madrid el 28/07/2026. https://www.realmadrid.com/es-ES/noticias/club/actualidad/el-real-madrid-cierra-la-temporada-2025-2026-con-los-mayores-ingresos-y-el-mayor-ebitda-de-su-historia-28-07-2026"
+    },
+    {
+      "nombre": "los daños del volcán de La Palma",
+      "unidad": "veces",
+      "coste": 1251000000,
+      "fuente": "Valoración aproximada de pérdidas y daños (1.000 M€), ajustada por Equivale a euros de octubre de 2026 usando el IPC español y redondeada al millón (1.251 M€). https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/politica-territorial-memoria-democratica/Paginas/2024/020224-torres-recursos-lapalma.aspx"
+    }
+  ]
+}

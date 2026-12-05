@@ -1,0 +1,61 @@
+name: Publicación editorial de Equivale
+
+on:
+  push:
+    branches: [codex/EQ-010-publicador-editorial]
+  schedule:
+    - cron: '47 11,17 * * *'
+      timezone: Europe/Madrid
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: Identificador de la entrega de prueba en R2
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: equivale-publicacion-editorial
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    if: github.event_name == 'push' || (github.ref_name == github.event.repository.default_branch && (github.event_name == 'workflow_dispatch' || vars.EQUIVALE_PROGRAMAR == 'true'))
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: editorial/package-lock.json
+      - run: npm ci --prefix editorial --no-audit --no-fund
+      - run: node --test editorial/publicar.test.mjs
+      - name: Comprobar la conexión o procesar la entrega
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.EDITORIAL_R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.EDITORIAL_R2_SECRET_ACCESS_KEY }}
+          EQUIVALE_R2_ENDPOINT: ${{ vars.EDITORIAL_R2_ENDPOINT }}
+          EQUIVALE_R2_BUCKET: ${{ vars.EDITORIAL_R2_BUCKET }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_ORG_ID: ${{ vars.BUFFER_ORG_ID }}
+          BUFFER_X_CHANNEL_ID: ${{ vars.BUFFER_X_CHANNEL_ID }}
+          BUFFER_IG_CHANNEL_ID: ${{ vars.BUFFER_IG_CHANNEL_ID }}
+          EQUIVALE_PROGRAMAR: ${{ vars.EQUIVALE_PROGRAMAR }}
+          EQUIVALE_PRUEBA: ${{ inputs.prueba }}
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_EVENT_NAME -eq 'push') {
+            node editorial/publicar.mjs comprobar
+          } elseif ($env:GITHUB_EVENT_NAME -eq 'workflow_dispatch') {
+            if (-not $env:EQUIVALE_PRUEBA) { throw 'Falta el identificador de prueba.' }
+            node editorial/publicar.mjs procesar --prueba $env:EQUIVALE_PRUEBA
+          } else {
+            node editorial/publicar.mjs procesar
+          }
+          exit $LASTEXITCODE

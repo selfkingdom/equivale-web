@@ -25,3 +25,7 @@
 - **Aviso de privacidad.** El pie incluye un desplegable en español e inglés que explica la medición web, la participación opcional de Adivina, su persistencia local y el uso de Formspree.
 - **Compartir y colaborar.** WhatsApp y X abren sus interfaces para compartir. El texto de X incluye `vía @equivaleweb`. Substack abre el perfil y usa el portapapeles. Ko-fi es un enlace de colaboración.
 - **Dominio y rastreo.** [CNAME](../CNAME) declara el dominio. [robots.txt](../robots.txt) remite a [sitemap.xml](../sitemap.xml). Consulta [Estado](estado.md) para conocer qué se ha verificado del despliegue.
+
+## Publicación editorial
+
+El radar prepara una ficha con fuentes y referencias del último ejercicio completo. En X el conversor y el publicador comparten el generador de PNG. El pie de Instagram incluye menciones comprobadas y hashtags específicos. GitHub Actions recoge la entrega de un depósito privado de R2, adjunta las imágenes y comprueba la respuesta de Buffer. El piloto crea borradores. La programación depende de una variable explícita. [Publicador editorial](../editorial/README.md)

@@ -1,5 +1,12 @@
 # Diario de desarrollo
 
+## 2026-12-05 · Publicador editorial (EQ-010)
+
+- **Implementado:** flujo local de GitHub Actions, R2 privado y Buffer. Borrador de X con el PNG de 175 M€ creado por la interfaz de Buffer. Radar actualizado con menciones y hashtags para Instagram.
+- **Probado:** seis pruebas del publicador y compilación de los cinco bloques de JavaScript del conversor. Pendiente la prueba de integración por API.
+- **Aprobado:** activación de R2 y generación de la clave limitada de Buffer. Jorge autorizó también guardar los secretos en GitHub Actions y subir la rama para revisión. Los tres secretos quedaron configurados.
+- **Publicado:** el cambio de código sigue en local. [Pendientes](pendientes.md#eq-010)
+
 ## 2026-12-03 · Equivale 5.19.0
 
 - **Implementado:** prioridad a la ejecución en el Histórico, pestaña Ejecutado con ambas vistas y diferencias por color, corrección de la tarjeta PNG y botón de X de Adivina.

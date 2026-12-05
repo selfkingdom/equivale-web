@@ -1,0 +1,6 @@
+.dev.vars*
+.env*
+.wrangler/
+wrangler.toml
+salidas/
+node_modules/

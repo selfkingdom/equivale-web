@@ -35,3 +35,9 @@
 ## EQ-009
 
 **Media · Pendiente de verificar · Recepción de estadísticas de Adivina.** Verifica por separado la llegada de eventos consentidos desde el origen de producción al Worker y su registro. El cliente y la configuración del Worker tienen ciclos de despliegue independientes. [Arquitectura](arquitectura.md)
+
+<a id="eq-010"></a>
+
+### EQ-010. Publicación editorial desde GitHub Actions
+
+El [publicador](../editorial/README.md) está probado en local. Queda por conectar los secretos, verificar por API la carga de medios y el estado de borrador en Buffer y revisar el flujo completo antes de habilitar la programación.
