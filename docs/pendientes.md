@@ -26,7 +26,7 @@
 
 ## EQ-007
 
-**Media · Abierto · Comprobaciones al actualizar datos.** El conversor, el histórico y el reto combinan datos compartidos con cifras específicas. Cierra al disponer de comprobaciones repetibles de fuentes, unidades y años, ajuste de IPC y coherencia de los ejemplos entre funciones. [Arquitectura](arquitectura.md)
+**Media · En revisión · Comprobaciones al actualizar datos.** El conversor, el histórico y el reto combinan datos compartidos con cifras específicas. El validador `node scripts/validar-datos.mjs` comprueba fuentes, unidades, años, ajuste de IPC y coherencia de los ejemplos entre funciones, y un flujo de GitHub Actions lo ejecuta. Cierra al integrar el cambio y verificar la primera ejecución en GitHub, y al decidir si los avisos del validador deben bloquear. Este validador no comprueba que las URL respondan ni que una cifra coincida con su fuente. [Arquitectura](arquitectura.md)
 
 ## EQ-008
 

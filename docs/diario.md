@@ -1,5 +1,13 @@
 # Diario de desarrollo
 
+## 2026-12-04 · Validador de datos (EQ-007)
+
+- **Implementado:** en la rama local `claude/eq-007-validador-datos`: `scripts/validar-datos.mjs`, sus pruebas y `.github/workflows/validar-datos.yml`. Se añade `.gitattributes` (`* text=auto eol=lf`): el índice ya estaba en LF y no hay diff de normalización. Sin commit ni push. [Pendientes](pendientes.md#eq-007)
+- **Probado:** `node scripts/validar-datos.mjs` sobre `index.html` de `e620515` (0 errores, 1 aviso) y siete pruebas con `node --test`, incluidas mutaciones que el validador detecta. Sin probar: ejecución en GitHub Actions y comprobación de que las URL responden o de que cada cifra coincide con su fuente.
+- **Aprobado:** solo en local. Jorge indicó el 4 de diciembre que la base buena es la 5.19.0. El 5 de diciembre (00:25, hora de Madrid) aprobó commit y push de la rama con «tienes mi visto bueno». Merge y publicación siguen pendientes de aprobación.
+- **Verificado:** `equivale.net` sirve el HTML de `e620515`. [Estado](estado.md)
+- **Publicado:** no.
+
 ## 2026-12-03 · Equivale 5.19.0
 
 - **Implementado:** prioridad a la ejecución en el Histórico, pestaña Ejecutado con ambas vistas y diferencias por color, corrección de la tarjeta PNG y botón de X de Adivina.

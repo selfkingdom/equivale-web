@@ -1,0 +1,44 @@
+name: Validar datos
+
+# Solo comprueba. No despliega, no escribe en el repositorio ni usa secretos.
+on:
+  pull_request:
+    paths:
+      - index.html
+      - scripts/**
+      - CHANGELOG.md
+      - docs/**
+      - .github/workflows/validar-datos.yml
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - scripts/**
+      - CHANGELOG.md
+      - docs/**
+      - .github/workflows/validar-datos.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validar-datos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Acciones fijadas por SHA de commit (v4.3.1 y v4.4.0).
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - name: Pruebas del validador
+        run: node --test scripts/validar-datos.test.mjs
+      - name: Validar datos de index.html
+        run: node scripts/validar-datos.mjs
