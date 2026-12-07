@@ -26,7 +26,7 @@
 
 ## EQ-007
 
-**Media · En revisión · Comprobaciones al actualizar datos.** El conversor, el histórico y el reto combinan datos compartidos con cifras específicas. El validador `node scripts/validar-datos.mjs` comprueba fuentes, unidades, años, ajuste de IPC y coherencia de los ejemplos entre funciones, y un flujo de GitHub Actions lo ejecuta. Cierra al integrar el cambio y verificar la primera ejecución en GitHub, y al decidir si los avisos del validador deben bloquear. Este validador no comprueba que las URL respondan ni que una cifra coincida con su fuente. [Arquitectura](arquitectura.md)
+**Media · Cerrado · Comprobaciones al actualizar datos.** El conversor, el histórico y el reto combinan datos compartidos con cifras específicas. El validador `node scripts/validar-datos.mjs` comprueba fuentes, unidades, años, ajuste de IPC y coherencia de los ejemplos entre funciones, y un flujo de GitHub Actions lo ejecuta. Integrado en `main` el 7 de diciembre de 2026 ([PR #1](https://github.com/selfkingdom/equivale-web/pull/1)); la primera ejecución en GitHub pasó. Jorge lo dio por cerrado el 7 de diciembre de 2026: los avisos no bloquean (solo con `--estricto`) y los errores sí. Este validador no comprueba que las URL respondan ni que una cifra coincida con su fuente. [Arquitectura](arquitectura.md)
 
 ## EQ-008
 

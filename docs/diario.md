@@ -1,5 +1,12 @@
 # Diario de desarrollo
 
+## 2026-12-07 · Validador de datos publicado (EQ-007)
+
+- **Aprobado:** Jorge aprobó el merge con «venga, hazlo, fusiónalo» y fusionó él mismo el [PR #1](https://github.com/selfkingdom/equivale-web/pull/1) a las 08:24, hora de Madrid. Merge `4243f2e`.
+- **Probado:** «Validar datos» pasó en el [PR](https://github.com/selfkingdom/equivale-web/actions/runs/47626031900) y tras el push a `main`.
+- **Publicado:** la [ejecución de Pages](https://github.com/selfkingdom/equivale-web/actions/runs/47771471188) terminó bien. `equivale.net` sirve el `index.html` y `scripts/validar-datos.mjs` de `4243f2e`. [Estado](estado.md)
+- **Cerrado:** Jorge pidió dejarlo cerrado («sí, súbelo y déjalo cerrado»). Los avisos no bloquean salvo con `--estricto`. [EQ-007](pendientes.md#eq-007)
+
 ## 2026-12-04 · Validador de datos (EQ-007)
 
 - **Implementado:** en la rama local `claude/eq-007-validador-datos`: `scripts/validar-datos.mjs`, sus pruebas y `.github/workflows/validar-datos.yml`. Se añade `.gitattributes` (`* text=auto eol=lf`): el índice ya estaba en LF y no hay diff de normalización. Sin commit ni push. [Pendientes](pendientes.md#eq-007)
