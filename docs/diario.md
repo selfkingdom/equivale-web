@@ -1,5 +1,12 @@
 # Diario de desarrollo
 
+## 2026-12-10 · Comparador con totales anuales y «Generar imagen» en móvil (EQ-012, EQ-013)
+
+- **Implementado:** versión 5.20.0 en la rama local `claude/EQ-012-comparador-buscador`, solo en `index.html`: totales anuales en el Comparador, buscador de conceptos y nuevo flujo de «Generar imagen» (Blob, compartir, descarga o vista previa). Sin commit ni push. Los identificadores EQ-012 y EQ-013 evitan EQ-010 (rama de Codex) y EQ-011 (handoff). [Pendientes](pendientes.md#eq-012)
+- **Probado:** en local con Playwright y Edge a 390 y 1280 píxeles. Sin probar: iPhone real.
+- **Aprobado:** Jorge pidió el buscador y los totales anuales el 10 de diciembre. No ha aprobado esta versión.
+- **Publicado:** no. [Historial](../CHANGELOG.md)
+
 ## 2026-12-07 · Validador de datos publicado (EQ-007)
 
 - **Aprobado:** Jorge aprobó el merge con «venga, hazlo, fusiónalo» y fusionó él mismo el [PR #1](https://github.com/selfkingdom/equivale-web/pull/1) a las 08:24, hora de Madrid. Merge `4243f2e`.

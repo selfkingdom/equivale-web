@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="equivale-version" content="5.19.0">
+  <meta name="equivale-version" content="5.20.0">
   <meta name="theme-color" content="#f7f7f4">
   <link rel="canonical" href="https://equivale.net/">
   <meta name="description" content="Convierte cualquier cantidad en gasto público, inversiones, bienes y eventos. Una cifra, una comparación.">
@@ -69,6 +69,11 @@
     .compare-period{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:10px}
     .compare-period:has(.compare-year:not([hidden])){grid-template-columns:minmax(0,1fr) 100px}
     .compare-period select{padding-left:9px;padding-right:20px}
+    .compare-search-label{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+    .compare-search{display:block;margin-bottom:8px;font-size:16px}
+    .image-preview{margin-top:12px;text-align:center;font-size:13px;color:var(--muted)}
+    .image-preview img{display:block;max-width:100%;height:auto;margin:8px auto;border-radius:10px;border:1px solid var(--border)}
+    .compare-search[hidden]{display:none}
     .compare-amount{margin:12px 0 4px;color:var(--green);font-size:clamp(20px,4vw,27px);font-weight:800;overflow-wrap:anywhere}
     .compare-source{color:var(--muted);font-size:12px;line-height:1.55}
     .compare-source summary{cursor:pointer}
@@ -331,6 +336,8 @@
               <div class="compare-period">
                 <div>
                   <label class="field-label" for="compare-base-series">Concepto</label>
+                  <label class="compare-search-label" for="compare-base-search">Buscar concepto</label>
+                  <input type="search" class="compare-search" id="compare-base-search" placeholder="Buscar concepto…" autocomplete="off" hidden>
                   <select id="compare-base-series"></select>
                 </div>
                 <div class="compare-year" hidden>
@@ -352,6 +359,8 @@
               <div class="compare-period">
                 <div>
                   <label class="field-label" for="compare-reference-series">Concepto</label>
+                  <label class="compare-search-label" for="compare-reference-search">Buscar concepto</label>
+                  <input type="search" class="compare-search" id="compare-reference-search" placeholder="Buscar concepto…" autocomplete="off" hidden>
                   <select id="compare-reference-series"></select>
                 </div>
                 <div class="compare-year" hidden>
@@ -877,9 +886,17 @@
       bienes:ui('Bienes','Goods'),
       eventos:ui('Eventos','Events'),
     };
+    // Solo totales anuales: en impuestos y gasto público se descartan las series y los puntos
+    // parciales, acumulados, de enero a septiembre o basados en una estimación. Un presupuesto
+    // prorrogado o una cifra provisional siguen siendo totales anuales completos y se conservan.
+    const partialPattern=/parcial|acumulad|enero\s*[–-]\s*septiembre|estimaci[oó]n/i;
+    const annualOnly=group=>group==='impuestos'||group==='publico';
+    const isPartialSeries=(key,nombre)=>/_parcial$/.test(key)||partialPattern.test(nombre);
+    const isPartialPoint=point=>partialPattern.test(point.tipo||'');
     const catalog=Object.fromEntries(Object.entries(HISTORICO).map(([group,{series}])=>[
       group,Object.fromEntries(Object.entries(series).flatMap(([key,{nombre,puntos}])=>{
-        const options=puntos.filter(point=>Number.isFinite(point.nominal)&&point.nominal>0);
+        if(annualOnly(group)&&isPartialSeries(key,nombre)) return [];
+        const options=puntos.filter(point=>Number.isFinite(point.nominal)&&point.nominal>0&&!(annualOnly(group)&&isPartialPoint(point)));
         return options.length?[[key,{nombre,puntos:options}]]:[];
       })),
     ]).filter(([,series])=>Object.keys(series).length));
@@ -887,9 +904,12 @@
       select.replaceChildren(...options.map(([key,label])=>new Option(label,key)));
       if(options.some(([key])=>key===value)) select.value=value;
     };
+    const normalizeText=text=>String(text).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
     function setupSide(side,initialGroup,initialSeries,initialYear){
-      const group=get(`${side}-group`), concept=get(`${side}-series`), year=get(`${side}-year`);
-      const series=()=>catalog[group.value][concept.value];
+      const group=get(`${side}-group`), concept=get(`${side}-series`), year=get(`${side}-year`), search=get(`${side}-search`);
+      const searchLabel=root.querySelector(`label[for="compare-${side}-search"]`);
+      let entries=[], current='';
+      const series=()=>catalog[group.value][current];
       const updateYears=(preferredYear)=>{
         const years=series().puntos.map(point=>point.anio).sort((a,b)=>Number(b)-Number(a));
         setOptions(year,years.map(value=>[value,value]),preferredYear);
@@ -897,14 +917,43 @@
         year.parentElement.hidden=year.disabled;
       };
       const updateConcepts=(preferredConcept,preferredYear)=>{
-        const concepts=Object.entries(catalog[group.value]).sort((a,b)=>a[1].nombre.localeCompare(b[1].nombre,'es'));
-        setOptions(concept,concepts.map(([key,{nombre}])=>[key,nombre]),preferredConcept);
+        entries=Object.entries(catalog[group.value]).sort((a,b)=>a[1].nombre.localeCompare(b[1].nombre,'es')).map(([key,{nombre}])=>[key,nombre]);
+        setOptions(concept,entries,preferredConcept);
+        current=concept.value;
         updateYears(preferredYear);
+      };
+      const updateSearchVisibility=()=>{
+        const searchable=annualOnly(group.value);
+        search.hidden=!searchable;
+        searchLabel.hidden=!searchable;
+        search.value='';
+      };
+      const filterConcepts=()=>{
+        const words=normalizeText(search.value).split(/\s+/).filter(Boolean);
+        const matches=entries.filter(([,nombre])=>{
+          const text=normalizeText(nombre);
+          return words.every(word=>text.includes(word));
+        });
+        if(!matches.length){
+          const empty=new Option(ui('Sin resultados','No results'),'');
+          empty.disabled=true;
+          concept.replaceChildren(empty);
+          concept.selectedIndex=0;
+          return;
+        }
+        const keepCurrent=matches.some(([key])=>key===current);
+        setOptions(concept,matches,current);
+        if(!keepCurrent){
+          concept.value=matches[0][0];
+          concept.dispatchEvent(new Event('change'));
+        }
       };
       setOptions(group,Object.keys(catalog).map(key=>[key,labels[key]]),initialGroup);
       updateConcepts(initialSeries,initialYear);
-      group.addEventListener('change',()=>{updateConcepts(); renderComparison();});
-      concept.addEventListener('change',()=>{updateYears(year.value); renderComparison();});
+      updateSearchVisibility();
+      group.addEventListener('change',()=>{updateSearchVisibility(); updateConcepts(); renderComparison();});
+      search.addEventListener('input',filterConcepts);
+      concept.addEventListener('change',()=>{if(!concept.value) return; current=concept.value; updateYears(year.value); renderComparison();});
       year.addEventListener('change',renderComparison);
       return ()=>{
         const {nombre,puntos}=series();
@@ -939,6 +988,8 @@
       for(const [field,label] of Object.entries({group:'Category',series:'Concept',year:'Year'})){
         for(const element of root.querySelectorAll(`label[for$="-${field}"]`)) element.textContent=label;
       }
+      for(const input of root.querySelectorAll('.compare-search')) input.placeholder='Search concept…';
+      for(const label of root.querySelectorAll('.compare-search-label')) label.textContent='Search concept';
       for(const item of root.querySelectorAll('.compare-source summary')) item.textContent='Source and scope';
       for(const link of root.querySelectorAll('.compare-source a')) link.textContent='View source';
     }
@@ -1136,11 +1187,64 @@
     y = drawCardText(ctx, resultUnitEl.textContent, 674, y + 5, 422, 25, 700, '#ffffff', 3);
     drawCardText(ctx, breakdownEl.textContent, 674, y + 10, 422, 17, 600, '#d6eadf', 3);
 
-    const link = document.createElement('a');
-    link.href = canvas.toDataURL('image/png');
-    link.download = 'equivale-resultado.png';
-    link.click();
-    setStatus(ui('Imagen generada y descargada.', 'Image generated and downloaded.'));
+    // Conversión síncrona a Blob para no perder la activación del usuario (iOS Safari).
+    const binary = atob(canvas.toDataURL('image/png').split(',')[1]);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    const blob = new Blob([bytes], { type: 'image/png' });
+    let file = null;
+    try { file = new File([blob], 'equivale-resultado.png', { type: 'image/png' }); } catch (error) { file = null; }
+
+    const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const noDownloadAttr = !('download' in HTMLAnchorElement.prototype);
+    const isTouch = !!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
+    const canShareFile = !!(file && isTouch && navigator.share && navigator.canShare && navigator.canShare({ files: [file] }));
+
+    const showPreview = () => {
+      const area = document.getElementById('image-preview') || (() => {
+        const box = document.createElement('div');
+        box.id = 'image-preview';
+        box.className = 'image-preview';
+        shareStatus.after(box);
+        return box;
+      })();
+      const previous = area.querySelector('img');
+      if (previous) URL.revokeObjectURL(previous.src);
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.src = url;
+      img.alt = ui('Imagen de la equivalencia', 'Image of the equivalence');
+      const hint = document.createElement('p');
+      hint.textContent = ui('Mantén pulsada la imagen para guardarla', 'Press and hold the image to save it');
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.className = 'action-btn';
+      close.textContent = ui('Cerrar', 'Close');
+      close.addEventListener('click', () => { URL.revokeObjectURL(url); area.remove(); });
+      area.replaceChildren(hint, img, close);
+      setStatus(ui('Imagen generada. Mantén pulsada la imagen para guardarla.', 'Image generated. Press and hold it to save.'));
+    };
+    const downloadBlob = () => {
+      if (isIOS || noDownloadAttr) { showPreview(); return; }
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'equivale-resultado.png';
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setStatus(ui('Imagen generada. Se ha iniciado la descarga.', 'Image generated. The download has started.'));
+    };
+
+    if (canShareFile) {
+      navigator.share({ files: [file], title: 'Equivale' })
+        .then(() => setStatus(ui('Imagen lista para guardar o compartir.', 'Image ready to save or share.')))
+        .catch(error => { if (!error || error.name !== 'AbortError') downloadBlob(); });
+      return;
+    }
+    downloadBlob();
   });
   const histCategory=document.getElementById('hist-category'), histYear=document.getElementById('hist-year'), pickList=document.getElementById('pick-list'), chartArea=document.getElementById('chart-area'), chartEmpty=document.getElementById('chart-empty');
   const selectedBars=[];

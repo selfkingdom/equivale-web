@@ -35,3 +35,11 @@
 ## EQ-009
 
 **Media · Pendiente de verificar · Recepción de estadísticas de Adivina.** Verifica por separado la llegada de eventos consentidos desde el origen de producción al Worker y su registro. El cliente y la configuración del Worker tienen ciclos de despliegue independientes. [Arquitectura](arquitectura.md)
+
+## EQ-012
+
+**Media · Implementado · Comparador con totales anuales y buscador.** Impuestos y gasto público solo ofrecen totales anuales, y cada selector de concepto tiene un buscador. Implementado en la rama local `claude/EQ-012-comparador-buscador` (5.20.0). Probado en local con Playwright y Edge a 390 y 1280 píxeles. Pendiente de aprobación y publicación. Lo pidió Jorge el 10 de diciembre de 2026. [Código](../index.html)
+
+## EQ-013
+
+**Media · Implementado · Pendiente de prueba en iPhone · «Generar imagen» en móvil.** Antes descargaba con una URL `data:` y avisaba de éxito aunque fallase, y en iOS no se guardaba. Ahora usa un Blob, la hoja de compartir o una vista previa, con mensajes fieles al resultado. Implementado en la rama local `claude/EQ-012-comparador-buscador` (5.20.0). Probado en local a 390 y 1280 píxeles. Pendiente de aprobación, publicación y prueba en un iPhone real. Guarda relación con el diagnóstico EQ-011 (handoff de Codex del 7 de diciembre de 2026). [Código](../index.html)
