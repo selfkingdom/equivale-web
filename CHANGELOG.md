@@ -9,7 +9,7 @@
 - Limita el Comparador de impuestos y gasto público a totales anuales. Retira las series parciales de enero a septiembre (seis de impuestos y siete de ejecución de la Seguridad Social) y la referencia de pensiones de 2026 basada en una estimación. Conserva las cifras provisionales y los presupuestos prorrogados, que son totales anuales.
 - Añade «Buscar concepto…» sobre cada selector de concepto de impuestos y gasto público. Filtra en vivo, admite coincidencias parciales, ignora mayúsculas y tildes, acepta varias palabras en cualquier orden y muestra «Sin resultados» si nada coincide.
 - Corrige «Generar imagen» del conversor en móvil. Usa un Blob; en táctil con soporte de compartir archivos abre la hoja de compartir; si no, descarga con una URL de Blob; en iOS sin compartir muestra una vista previa para mantener pulsada la imagen. Los mensajes ya no dan por descargada una imagen que falló.
-- Estado: aprobada por Jorge y publicada el 10 de diciembre de 2026 (`main` en `261ecf5`; equivale.net sirve 5.20.0 con el mismo HTML). Pendiente la prueba en un iPhone real.
+- Estado: aprobada por Jorge y publicada el 10 de diciembre de 2026 (`main` en `261ecf5`; equivale.net sirve 5.20.0 con el mismo HTML). Jorge confirmó el 10 de diciembre de 2026, con la versión publicada, que la generación de imagen funciona en su móvil.
 
 ## 5.19.0 · 3 de diciembre de 2026
 

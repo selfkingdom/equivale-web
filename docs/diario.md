@@ -9,7 +9,7 @@
 ## 2026-12-10 · Comparador con totales anuales y «Generar imagen» en móvil (EQ-012, EQ-013)
 
 - **Implementado:** versión 5.20.0 en la rama `claude/EQ-012-comparador-buscador`, solo en `index.html`: totales anuales en el Comparador, buscador de conceptos y nuevo flujo de «Generar imagen» (Blob, compartir, descarga o vista previa). Los identificadores EQ-012 y EQ-013 evitan EQ-010 (rama de Codex) y EQ-011 (handoff). [Pendientes](pendientes.md#eq-012)
-- **Probado:** en local con Playwright y Edge a 390 y 1280 píxeles. Sin probar: iPhone real.
+- **Probado:** en local con Playwright y Edge a 390 y 1280 píxeles. Tras publicar, Jorge confirmó que «Generar imagen» funciona en su móvil (no consta el modelo). EQ-013 y EQ-012 quedan cerrados.
 - **Aprobado:** Jorge, 10 de diciembre: «publícala, tienes mis permisos».
 - **Publicado:** `main` en `261ecf5`; equivale.net declara 5.20.0 y su HTML (normalizado a LF) coincide con el del commit (SHA-256 `bafe96c4…`). [Historial](../CHANGELOG.md)
 
