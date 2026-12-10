@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="equivale-version" content="5.20.0">
+  <meta name="equivale-version" content="5.20.1">
   <meta name="theme-color" content="#f7f7f4">
   <link rel="canonical" href="https://equivale.net/">
   <meta name="description" content="Convierte cualquier cantidad en gasto público, inversiones, bienes y eventos. Una cifra, una comparación.">
@@ -905,6 +905,64 @@
       if(options.some(([key])=>key===value)) select.value=value;
     };
     const normalizeText=text=>String(text).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+    // Sinónimos del buscador por clave de serie: el texto buscable es nombre + clave + términos.
+    const SEARCH_TERMS={
+      iva:'impuesto valor anadido consumo ventas indirectos',
+      irpf:'renta personas fisicas impuesto sobre la renta declaracion hacienda retenciones salarios',
+      sociedades:'empresas beneficios empresarial impuesto sociedades is',
+      especiales:'gasolina carburantes combustibles hidrocarburos alcohol tabaco electricidad cerveza especiales accisas',
+      directos:'renta patrimonio sociedades irpf',
+      total:'impuestos tributos recaudacion hacienda ingresos',
+      cotizaciones:'seguridad social ss cuotas autonomos empleadores trabajadores',
+      pge_vivienda:'alquiler edificacion urbanismo suelo',
+      vivienda:'alquiler edificacion rehabilitacion',
+      pge_migracion:'inmigracion migrantes refugiados extranjeria',
+      migracion:'inmigracion migrantes refugiados extranjeria',
+      pge_dependencia:'cuidados mayores discapacidad',
+      dependencia:'cuidados mayores discapacidad',
+      pge_becas:'educacion estudios universidad estudiantes',
+      becas:'educacion estudios universidad estudiantes',
+      pge_cooperacion:'ayuda exterior ong exteriores',
+      cooperacion:'ayuda exterior ong exteriores',
+      pge_cultura:'museos cine teatro patrimonio',
+      pge_defensa:'ejercito militar fuerzas armadas ministerio defensa',
+      pge_deuda:'intereses deficit pasivos financieros',
+      pge_educacion:'ensenanza colegios escuelas universidades docentes',
+      pge_desempleo:'paro prestaciones sepe',
+      desempleo:'paro prestaciones sepe',
+      prd_total:'paro prestaciones',
+      prd_asistencial:'paro subsidio prestaciones',
+      prd_contributivo:'paro prestaciones',
+      prd_rai:'paro prestaciones renta activa insercion',
+      sepe_asistencial:'paro subsidio prestaciones',
+      sepe_contributivo:'paro prestaciones',
+      sepe_activas:'empleo formacion',
+      pge_empleo:'trabajo formacion contratacion',
+      empleo:'trabajo formacion contratacion',
+      ss_total:'seguridad social ss pensiones prestaciones',
+      ss_imv:'ingreso minimo vital familia hijos',
+      pge_imv:'ingreso minimo vital familia hijos',
+      imv:'ingreso minimo vital familia hijos',
+      ss_incapacidad:'baja enfermedad prestaciones',
+      pge_incapacidad:'baja enfermedad prestaciones',
+      incapacidad:'baja enfermedad prestaciones',
+      pge_infra:'infraestructuras carreteras ferrocarril tren aeropuertos puertos transporte obras',
+      pge_id:'investigacion desarrollo i+d ciencia',
+      ss_nacimiento:'familia natalidad maternidad paternidad hijos permiso bebe',
+      pge_prestaciones:'ayudas subsidios',
+      ss_pensiones:'jubilacion jubilados viudedad seguridad social contributivas',
+      ejec_pensiones:'jubilacion jubilados viudedad seguridad social contributivas',
+      pge_contributivas:'jubilacion jubilados viudedad seguridad social',
+      ss_no_contributivas:'jubilacion invalidez minimos seguridad social',
+      no_contributivas:'jubilacion invalidez minimos asistenciales',
+      pge_no_contributivas:'jubilacion invalidez minimos asistenciales',
+      pge_pensiones:'jubilacion jubilados viudedad seguridad social',
+      ss_prestaciones:'familia ayudas subsidios seguridad social',
+      pge_total:'presupuestos generales estado gasto total',
+      pge_sanidad:'salud hospitales medicos sanitaria',
+      pge_sociales:'servicios sociales familia infancia igualdad'
+    };
+    const searchText=(key,nombre)=>normalizeText(`${nombre} ${key.replace(/_/g,' ')} ${SEARCH_TERMS[key]||''}`);
     function setupSide(side,initialGroup,initialSeries,initialYear){
       const group=get(`${side}-group`), concept=get(`${side}-series`), year=get(`${side}-year`), search=get(`${side}-search`);
       const searchLabel=root.querySelector(`label[for="compare-${side}-search"]`);
@@ -930,8 +988,8 @@
       };
       const filterConcepts=()=>{
         const words=normalizeText(search.value).split(/\s+/).filter(Boolean);
-        const matches=entries.filter(([,nombre])=>{
-          const text=normalizeText(nombre);
+        const matches=entries.filter(([key,nombre])=>{
+          const text=searchText(key,nombre);
           return words.every(word=>text.includes(word));
         });
         if(!matches.length){

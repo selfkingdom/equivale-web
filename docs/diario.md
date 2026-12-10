@@ -1,11 +1,17 @@
 # Diario de desarrollo
 
+## 2026-12-10 · Sinónimos en el buscador del Comparador (EQ-012)
+
+- **Implementado:** versión 5.20.1 en `index.html`. El buscador del Comparador busca en nombre, clave de serie y un diccionario de sinónimos por serie (`SEARCH_TERMS`). Mantiene la regla de que todas las palabras coincidan. [Pendientes](pendientes.md#eq-012)
+- **Probado:** en local con Playwright y Edge: renta, IRPF, gasolina, paro, pensiones, sanidad, defensa, deuda, «seguridad social» y una palabra sin sentido devuelven los conceptos esperados, sin errores de código (solo un aviso CORS de analítica externa en local).
+- **Aprobado:** lo pidió Jorge el 10 de diciembre. **Publicado:** no. [Historial](../CHANGELOG.md)
+
 ## 2026-12-10 · Comparador con totales anuales y «Generar imagen» en móvil (EQ-012, EQ-013)
 
-- **Implementado:** versión 5.20.0 en la rama local `claude/EQ-012-comparador-buscador`, solo en `index.html`: totales anuales en el Comparador, buscador de conceptos y nuevo flujo de «Generar imagen» (Blob, compartir, descarga o vista previa). Sin commit ni push. Los identificadores EQ-012 y EQ-013 evitan EQ-010 (rama de Codex) y EQ-011 (handoff). [Pendientes](pendientes.md#eq-012)
+- **Implementado:** versión 5.20.0 en la rama `claude/EQ-012-comparador-buscador`, solo en `index.html`: totales anuales en el Comparador, buscador de conceptos y nuevo flujo de «Generar imagen» (Blob, compartir, descarga o vista previa). Los identificadores EQ-012 y EQ-013 evitan EQ-010 (rama de Codex) y EQ-011 (handoff). [Pendientes](pendientes.md#eq-012)
 - **Probado:** en local con Playwright y Edge a 390 y 1280 píxeles. Sin probar: iPhone real.
-- **Aprobado:** Jorge pidió el buscador y los totales anuales el 10 de diciembre. No ha aprobado esta versión.
-- **Publicado:** no. [Historial](../CHANGELOG.md)
+- **Aprobado:** Jorge, 10 de diciembre: «publícala, tienes mis permisos».
+- **Publicado:** `main` en `261ecf5`; equivale.net declara 5.20.0 y su HTML (normalizado a LF) coincide con el del commit (SHA-256 `bafe96c4…`). [Historial](../CHANGELOG.md)
 
 ## 2026-12-07 · Validador de datos publicado (EQ-007)
 
