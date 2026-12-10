@@ -4,7 +4,7 @@
 
 - **Implementado:** versión 5.20.1 en `index.html`. El buscador del Comparador busca en nombre, clave de serie y un diccionario de sinónimos por serie (`SEARCH_TERMS`). Mantiene la regla de que todas las palabras coincidan. [Pendientes](pendientes.md#eq-012)
 - **Probado:** en local con Playwright y Edge: renta, IRPF, gasolina, paro, pensiones, sanidad, defensa, deuda, «seguridad social» y una palabra sin sentido devuelven los conceptos esperados, sin errores de código (solo un aviso CORS de analítica externa en local).
-- **Aprobado:** lo pidió Jorge el 10 de diciembre. **Publicado:** no. [Historial](../CHANGELOG.md)
+- **Aprobado:** Jorge, 10 de diciembre. **Publicado:** `main` en `e70b3a8`; equivale.net declara 5.20.1 y su HTML (normalizado a LF) coincide con el del commit (SHA-256 `653eb2aa…`). [Historial](../CHANGELOG.md)
 
 ## 2026-12-10 · Comparador con totales anuales y «Generar imagen» en móvil (EQ-012, EQ-013)
 

@@ -38,7 +38,7 @@
 
 ## EQ-012
 
-**Media · Implementado · Comparador con totales anuales y buscador.** Impuestos y gasto público solo ofrecen totales anuales, y cada selector de concepto tiene un buscador. Implementado en la rama local `claude/EQ-012-comparador-buscador` (5.20.0). Probado en local con Playwright y Edge a 390 y 1280 píxeles. Publicado el 10 de diciembre de 2026 en `261ecf5` (5.20.0) con aprobación de Jorge. La 5.20.1 añade sinónimos al buscador (pedido por Jorge el 10 de diciembre de 2026) y está probada en local, pendiente de publicar. Lo pidió Jorge el 10 de diciembre de 2026. [Código](../index.html)
+**Media · Implementado · Comparador con totales anuales y buscador.** Impuestos y gasto público solo ofrecen totales anuales, y cada selector de concepto tiene un buscador. Implementado en la rama local `claude/EQ-012-comparador-buscador` (5.20.0). Probado en local con Playwright y Edge a 390 y 1280 píxeles. Publicado el 10 de diciembre de 2026 en `261ecf5` (5.20.0) con aprobación de Jorge. La 5.20.1 añade sinónimos al buscador (pedido por Jorge el 10 de diciembre de 2026) y se publicó el mismo día en `e70b3a8` con su aprobación. Lo pidió Jorge el 10 de diciembre de 2026. [Código](../index.html)
 
 ## EQ-013
 
