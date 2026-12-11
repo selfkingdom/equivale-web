@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="equivale-version" content="5.20.1">
+  <meta name="equivale-version" content="5.21.0">
   <meta name="theme-color" content="#f7f7f4">
   <link rel="canonical" href="https://equivale.net/">
   <meta name="description" content="Convierte cualquier cantidad en gasto público, inversiones, bienes y eventos. Una cifra, una comparación.">
@@ -69,11 +69,20 @@
     .compare-period{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:10px}
     .compare-period:has(.compare-year:not([hidden])){grid-template-columns:minmax(0,1fr) 100px}
     .compare-period select{padding-left:9px;padding-right:20px}
-    .compare-search-label{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-    .compare-search{display:block;margin-bottom:8px;font-size:16px}
+    .compare-combo{position:relative}
+    .compare-combo[hidden]{display:none}
+    .compare-search{display:block;font-size:16px;text-overflow:ellipsis;scroll-margin-top:32px}
+    .compare-list{position:absolute;z-index:20;top:calc(100% + 4px);left:0;right:0;max-height:min(286px,45vh);overflow-y:auto;overscroll-behavior:contain;margin:0;padding:4px;list-style:none;background:var(--white);border:1.5px solid var(--focus);border-radius:11px;box-shadow:0 14px 36px rgba(28,60,43,.2)}
+    .compare-period:has(.compare-year:not([hidden])) .compare-list{right:-108px}
+    .compare-option{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:7px 10px;border-radius:8px;font-size:14px;font-weight:650;line-height:1.3;cursor:pointer}
+    .compare-option.current{box-shadow:inset 3px 0 0 var(--green)}
+    .compare-option[aria-selected="true"]{background:#e5efe9}
+    .compare-tag{flex:none;color:var(--muted);font-size:11px;font-weight:600}
+    .compare-empty{padding:12px 10px;color:var(--muted);font-size:14px}
+    .compare-list[hidden],.compare-scope[hidden]{display:none}
+    .compare-scope{margin:6px 0 0;color:var(--muted);font-size:12px;line-height:1.4}
     .image-preview{margin-top:12px;text-align:center;font-size:13px;color:var(--muted)}
     .image-preview img{display:block;max-width:100%;height:auto;margin:8px auto;border-radius:10px;border:1px solid var(--border)}
-    .compare-search[hidden]{display:none}
     .compare-amount{margin:12px 0 4px;color:var(--green);font-size:clamp(20px,4vw,27px);font-weight:800;overflow-wrap:anywhere}
     .compare-source{color:var(--muted);font-size:12px;line-height:1.55}
     .compare-source summary{cursor:pointer}
@@ -333,11 +342,15 @@
               <h3 id="compare-base-title">Importe de partida</h3>
               <label class="field-label" for="compare-base-group">Categoría</label>
               <select id="compare-base-group"></select>
+              <p class="compare-scope" id="compare-base-scope" hidden>Cifras de los presupuestos del Estado, no del conjunto de las administraciones.</p>
               <div class="compare-period">
                 <div>
-                  <label class="field-label" for="compare-base-series">Concepto</label>
-                  <label class="compare-search-label" for="compare-base-search">Buscar concepto</label>
-                  <input type="search" class="compare-search" id="compare-base-search" placeholder="Buscar concepto…" autocomplete="off" hidden>
+                  <label class="field-label compare-concept-label" for="compare-base-series">Concepto</label>
+                  <div class="compare-combo" hidden>
+                    <input type="text" class="compare-search" id="compare-base-search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="compare-base-list" placeholder="Buscar concepto…" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+                    <ul class="compare-list" id="compare-base-list" role="listbox" aria-label="Conceptos" hidden></ul>
+                    <p class="compare-list compare-empty" id="compare-base-empty" role="status" hidden>Sin resultados</p>
+                  </div>
                   <select id="compare-base-series"></select>
                 </div>
                 <div class="compare-year" hidden>
@@ -356,11 +369,15 @@
               <h3 id="compare-reference-title">Referencia de comparación</h3>
               <label class="field-label" for="compare-reference-group">Categoría</label>
               <select id="compare-reference-group"></select>
+              <p class="compare-scope" id="compare-reference-scope" hidden>Cifras de los presupuestos del Estado, no del conjunto de las administraciones.</p>
               <div class="compare-period">
                 <div>
-                  <label class="field-label" for="compare-reference-series">Concepto</label>
-                  <label class="compare-search-label" for="compare-reference-search">Buscar concepto</label>
-                  <input type="search" class="compare-search" id="compare-reference-search" placeholder="Buscar concepto…" autocomplete="off" hidden>
+                  <label class="field-label compare-concept-label" for="compare-reference-series">Concepto</label>
+                  <div class="compare-combo" hidden>
+                    <input type="text" class="compare-search" id="compare-reference-search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="compare-reference-list" placeholder="Buscar concepto…" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+                    <ul class="compare-list" id="compare-reference-list" role="listbox" aria-label="Conceptos" hidden></ul>
+                    <p class="compare-list compare-empty" id="compare-reference-empty" role="status" hidden>Sin resultados</p>
+                  </div>
                   <select id="compare-reference-series"></select>
                 </div>
                 <div class="compare-year" hidden>
@@ -886,18 +903,40 @@
       bienes:ui('Bienes','Goods'),
       eventos:ui('Eventos','Events'),
     };
-    // Solo totales anuales: en impuestos y gasto público se descartan las series y los puntos
-    // parciales, acumulados, de enero a septiembre o basados en una estimación. Un presupuesto
-    // prorrogado o una cifra provisional siguen siendo totales anuales completos y se conservan.
+    // Lista blanca solo para el Comparador: totales de impuestos y políticas de gasto del Estado.
+    // El resto de series se mantiene en HISTORICO para las demás secciones.
+    const COMPARE_SERIES={
+      impuestos:{total:null,irpf:null,iva:null,sociedades:null,especiales:null},
+      publico:{
+        pge_total:'Gasto total del Estado',
+        pge_pensiones:'Pensiones (Estado)',
+        pge_prestaciones:'Otras prestaciones económicas (Estado)',
+        pge_sociales:'Servicios sociales y promoción social (Estado)',
+        pge_empleo:'Fomento del empleo (Estado)',
+        pge_desempleo:'Desempleo (Estado)',
+        pge_vivienda:'Vivienda y edificación (Estado)',
+        pge_sanidad:'Sanidad (Estado)',
+        pge_educacion:'Educación (Estado)',
+        pge_defensa:'Defensa (Estado)',
+        pge_infra:'Infraestructuras (Estado)',
+        pge_cultura:'Cultura (Estado)',
+        pge_deuda:'Deuda pública (Estado)',
+        pge_id:'Investigación civil (Estado)',
+      },
+    };
+    const TOTAL_KEYS={impuestos:'total',publico:'pge_total'};
+    // Solo totales anuales: se descartan los puntos parciales, acumulados, de enero a septiembre
+    // o basados en una estimación. Un presupuesto prorrogado o una cifra provisional siguen siendo
+    // totales anuales completos y se conservan.
     const partialPattern=/parcial|acumulad|enero\s*[–-]\s*septiembre|estimaci[oó]n/i;
     const annualOnly=group=>group==='impuestos'||group==='publico';
-    const isPartialSeries=(key,nombre)=>/_parcial$/.test(key)||partialPattern.test(nombre);
     const isPartialPoint=point=>partialPattern.test(point.tipo||'');
     const catalog=Object.fromEntries(Object.entries(HISTORICO).map(([group,{series}])=>[
       group,Object.fromEntries(Object.entries(series).flatMap(([key,{nombre,puntos}])=>{
-        if(annualOnly(group)&&isPartialSeries(key,nombre)) return [];
+        const allowed=COMPARE_SERIES[group];
+        if(allowed&&!Object.hasOwn(allowed,key)) return [];
         const options=puntos.filter(point=>Number.isFinite(point.nominal)&&point.nominal>0&&!(annualOnly(group)&&isPartialPoint(point)));
-        return options.length?[[key,{nombre,puntos:options}]]:[];
+        return options.length?[[key,{nombre:allowed?.[key]||nombre,puntos:options}]]:[];
       })),
     ]).filter(([,series])=>Object.keys(series).length));
     const setOptions=(select,options,value)=>{
@@ -911,62 +950,51 @@
       irpf:'renta personas fisicas impuesto sobre la renta declaracion hacienda retenciones salarios',
       sociedades:'empresas beneficios empresarial impuesto sociedades is',
       especiales:'gasolina carburantes combustibles hidrocarburos alcohol tabaco electricidad cerveza especiales accisas',
-      directos:'renta patrimonio sociedades irpf',
       total:'impuestos tributos recaudacion hacienda ingresos',
-      cotizaciones:'seguridad social ss cuotas autonomos empleadores trabajadores',
-      pge_vivienda:'alquiler edificacion urbanismo suelo',
-      vivienda:'alquiler edificacion rehabilitacion',
-      pge_migracion:'inmigracion migrantes refugiados extranjeria',
-      migracion:'inmigracion migrantes refugiados extranjeria',
-      pge_dependencia:'cuidados mayores discapacidad',
-      dependencia:'cuidados mayores discapacidad',
-      pge_becas:'educacion estudios universidad estudiantes',
-      becas:'educacion estudios universidad estudiantes',
-      pge_cooperacion:'ayuda exterior ong exteriores',
-      cooperacion:'ayuda exterior ong exteriores',
-      pge_cultura:'museos cine teatro patrimonio',
-      pge_defensa:'ejercito militar fuerzas armadas ministerio defensa',
-      pge_deuda:'intereses deficit pasivos financieros',
-      pge_educacion:'ensenanza colegios escuelas universidades docentes',
-      pge_desempleo:'paro prestaciones sepe',
-      desempleo:'paro prestaciones sepe',
-      prd_total:'paro prestaciones',
-      prd_asistencial:'paro subsidio prestaciones',
-      prd_contributivo:'paro prestaciones',
-      prd_rai:'paro prestaciones renta activa insercion',
-      sepe_asistencial:'paro subsidio prestaciones',
-      sepe_contributivo:'paro prestaciones',
-      sepe_activas:'empleo formacion',
-      pge_empleo:'trabajo formacion contratacion',
-      empleo:'trabajo formacion contratacion',
-      ss_total:'seguridad social ss pensiones prestaciones',
-      ss_imv:'ingreso minimo vital familia hijos',
-      pge_imv:'ingreso minimo vital familia hijos',
-      imv:'ingreso minimo vital familia hijos',
-      ss_incapacidad:'baja enfermedad prestaciones',
-      pge_incapacidad:'baja enfermedad prestaciones',
-      incapacidad:'baja enfermedad prestaciones',
-      pge_infra:'infraestructuras carreteras ferrocarril tren aeropuertos puertos transporte obras',
-      pge_id:'investigacion desarrollo i+d ciencia',
-      ss_nacimiento:'familia natalidad maternidad paternidad hijos permiso bebe',
-      pge_prestaciones:'ayudas subsidios',
-      ss_pensiones:'jubilacion jubilados viudedad seguridad social contributivas',
-      ejec_pensiones:'jubilacion jubilados viudedad seguridad social contributivas',
-      pge_contributivas:'jubilacion jubilados viudedad seguridad social',
-      ss_no_contributivas:'jubilacion invalidez minimos seguridad social',
-      no_contributivas:'jubilacion invalidez minimos asistenciales',
-      pge_no_contributivas:'jubilacion invalidez minimos asistenciales',
-      pge_pensiones:'jubilacion jubilados viudedad seguridad social',
-      ss_prestaciones:'familia ayudas subsidios seguridad social',
       pge_total:'presupuestos generales estado gasto total',
+      pge_pensiones:'jubilacion jubilados viudedad seguridad social ss contributivas no contributivas invalidez',
+      pge_prestaciones:'ayudas subsidios familia hijos ingreso minimo vital imv natalidad maternidad paternidad permiso bebe incapacidad temporal baja enfermedad',
+      pge_sociales:'servicios sociales familia infancia igualdad dependencia cuidados mayores discapacidad inmigracion migrantes refugiados extranjeria',
+      pge_empleo:'trabajo formacion contratacion sepe',
+      pge_desempleo:'paro prestaciones subsidio sepe',
+      pge_vivienda:'alquiler edificacion rehabilitacion urbanismo suelo',
       pge_sanidad:'salud hospitales medicos sanitaria',
-      pge_sociales:'servicios sociales familia infancia igualdad'
+      pge_educacion:'ensenanza colegios escuelas universidad universidades docentes becas estudios estudiantes',
+      pge_defensa:'ejercito militar fuerzas armadas ministerio defensa',
+      pge_infra:'infraestructuras carreteras ferrocarril tren aeropuertos puertos transporte obras',
+      pge_cultura:'museos cine teatro patrimonio',
+      pge_deuda:'intereses deficit pasivos financieros',
+      pge_id:'investigacion desarrollo i+d ciencia'
     };
-    const searchText=(key,nombre)=>normalizeText(`${nombre} ${key.replace(/_/g,' ')} ${SEARCH_TERMS[key]||''}`);
+    // Relevancia: 0 nombre empieza por, 1 palabra del nombre empieza por, 2 nombre contiene,
+    // 3 solo coincide por clave o sinónimo. null si falta alguna palabra. En el nombre vale cualquier
+    // fragmento; en clave y sinónimos, solo el comienzo de palabra («iva» no encuentra «contributivas»).
+    const matchScore=(key,nombre,query)=>{
+      const words=query.split(' ').filter(Boolean);
+      if(!words.length) return 0;
+      const name=normalizeText(nombre);
+      const extra=`${key.replace(/_/g,' ')} ${SEARCH_TERMS[key]||''}`.split(' ');
+      if(!words.every(word=>name.includes(word)||extra.some(term=>term.startsWith(word)))) return null;
+      if(name.startsWith(words.join(' '))) return 0;
+      const nameWords=name.split(/[^a-z0-9]+/);
+      if(words.every(word=>nameWords.some(nameWord=>nameWord.startsWith(word)))) return 1;
+      return words.every(word=>name.includes(word))?2:3;
+    };
+    const searchConcepts=(text,currentGroup)=>{
+      const query=normalizeText(text).trim().replace(/\s+/g,' ');
+      return Object.keys(COMPARE_SERIES).flatMap(group=>Object.entries(catalog[group]||{}).flatMap(([key,{nombre}])=>{
+        const score=matchScore(key,nombre,query);
+        return score===null?[]:[{group,key,nombre,score}];
+      })).sort((a,b)=>a.score-b.score
+        ||(b.group===currentGroup)-(a.group===currentGroup)
+        ||(b.key===TOTAL_KEYS[b.group])-(a.key===TOTAL_KEYS[a.group])
+        ||a.nombre.localeCompare(b.nombre,'es'));
+    };
     function setupSide(side,initialGroup,initialSeries,initialYear){
       const group=get(`${side}-group`), concept=get(`${side}-series`), year=get(`${side}-year`), search=get(`${side}-search`);
-      const searchLabel=root.querySelector(`label[for="compare-${side}-search"]`);
-      let entries=[], current='';
+      const list=get(`${side}-list`), empty=get(`${side}-empty`), scope=get(`${side}-scope`);
+      const combo=search.parentElement, conceptLabel=combo.parentElement.querySelector('.compare-concept-label');
+      let current='', matches=[], active=-1;
       const series=()=>catalog[group.value][current];
       const updateYears=(preferredYear)=>{
         const years=series().puntos.map(point=>point.anio).sort((a,b)=>Number(b)-Number(a));
@@ -975,43 +1003,108 @@
         year.parentElement.hidden=year.disabled;
       };
       const updateConcepts=(preferredConcept,preferredYear)=>{
-        entries=Object.entries(catalog[group.value]).sort((a,b)=>a[1].nombre.localeCompare(b[1].nombre,'es')).map(([key,{nombre}])=>[key,nombre]);
-        setOptions(concept,entries,preferredConcept);
+        const entries=Object.entries(catalog[group.value]).sort((a,b)=>a[1].nombre.localeCompare(b[1].nombre,'es')).map(([key,{nombre}])=>[key,nombre]);
+        // Un concepto que ya no está en el catálogo cae en el total de su categoría.
+        const preferred=entries.some(([key])=>key===preferredConcept)?preferredConcept:TOTAL_KEYS[group.value];
+        setOptions(concept,entries,preferred);
         current=concept.value;
+        search.value=series().nombre;
         updateYears(preferredYear);
       };
       const updateSearchVisibility=()=>{
         const searchable=annualOnly(group.value);
-        search.hidden=!searchable;
-        searchLabel.hidden=!searchable;
-        search.value='';
+        combo.hidden=!searchable;
+        concept.hidden=searchable;
+        conceptLabel.htmlFor=searchable?search.id:concept.id;
+        scope.hidden=group.value!=='publico';
       };
-      const filterConcepts=()=>{
-        const words=normalizeText(search.value).split(/\s+/).filter(Boolean);
-        const matches=entries.filter(([key,nombre])=>{
-          const text=searchText(key,nombre);
-          return words.every(word=>text.includes(word));
-        });
-        if(!matches.length){
-          const empty=new Option(ui('Sin resultados','No results'),'');
-          empty.disabled=true;
-          concept.replaceChildren(empty);
-          concept.selectedIndex=0;
-          return;
-        }
-        const keepCurrent=matches.some(([key])=>key===current);
-        setOptions(concept,matches,current);
-        if(!keepCurrent){
-          concept.value=matches[0][0];
-          concept.dispatchEvent(new Event('change'));
-        }
+      const isOpen=()=>search.getAttribute('aria-expanded')==='true';
+      const setActive=index=>{
+        active=index;
+        [...list.children].forEach((item,i)=>item.setAttribute('aria-selected',String(i===index)));
+        const item=list.children[index];
+        if(!item){search.removeAttribute('aria-activedescendant'); return;}
+        search.setAttribute('aria-activedescendant',item.id);
+        if(item.offsetTop<list.scrollTop) list.scrollTop=item.offsetTop-4;
+        else if(item.offsetTop+item.offsetHeight>list.scrollTop+list.clientHeight) list.scrollTop=item.offsetTop+item.offsetHeight-list.clientHeight+4;
       };
+      const closeList=()=>{
+        setActive(-1);
+        list.hidden=true;
+        empty.hidden=true;
+        search.setAttribute('aria-expanded','false');
+        if(annualOnly(group.value)) search.value=series().nombre;
+      };
+      // Sin texto propio (campo con el concepto elegido) se muestran todos los conceptos.
+      const openList=(query)=>{
+        matches=searchConcepts(query,group.value);
+        list.replaceChildren(...matches.map((match,index)=>{
+          const item=document.createElement('li'), name=document.createElement('span'), tag=document.createElement('span');
+          item.id=`${list.id}-${index}`;
+          item.className='compare-option';
+          if(match.group===group.value&&match.key===current) item.classList.add('current');
+          item.setAttribute('role','option');
+          item.dataset.group=match.group;
+          item.dataset.key=match.key;
+          name.textContent=match.nombre;
+          tag.className='compare-tag';
+          tag.textContent=labels[match.group];
+          item.append(name,tag);
+          return item;
+        }));
+        list.hidden=!matches.length;
+        empty.hidden=!!matches.length;
+        search.setAttribute('aria-expanded',String(!!matches.length));
+        list.scrollTop=0;
+        setActive(!matches.length?-1:query.trim()?0:matches.findIndex(match=>match.group===group.value&&match.key===current));
+      };
+      const choose=index=>{
+        const match=matches[index];
+        if(!match) return;
+        group.value=match.group;
+        updateSearchVisibility();
+        updateConcepts(match.key,year.value);
+        closeList();
+        renderComparison();
+      };
+      search.addEventListener('focus',()=>{
+        openList('');
+        search.select();
+        if(window.matchMedia('(max-width:599px)').matches) search.scrollIntoView({block:'start'});
+      });
+      search.addEventListener('click',()=>{if(list.hidden&&empty.hidden){openList(''); search.select();}});
+      search.addEventListener('input',()=>openList(search.value));
+      search.addEventListener('blur',closeList);
+      search.addEventListener('keydown',event=>{
+        const open=isOpen()||!empty.hidden;
+        if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+          event.preventDefault();
+          if(!open){openList(''); return;}
+          if(!matches.length) return;
+          const step=event.key==='ArrowDown'?1:-1;
+          setActive(active<0?(step>0?0:matches.length-1):(active+step+matches.length)%matches.length);
+        }else if(event.key==='Enter'&&open){
+          event.preventDefault();
+          choose(active);
+        }else if(event.key==='Escape'&&open){
+          event.preventDefault();
+          closeList();
+          search.select();
+        }
+      });
+      // Evita que pulsar o desplazar la lista quite el foco al campo antes de seleccionar.
+      for(const element of [list,empty]) element.addEventListener('mousedown',event=>event.preventDefault());
+      list.addEventListener('click',event=>{
+        const item=event.target.closest('[role="option"]');
+        if(!item) return;
+        choose([...list.children].indexOf(item));
+        search.blur();
+      });
       setOptions(group,Object.keys(catalog).map(key=>[key,labels[key]]),initialGroup);
       updateConcepts(initialSeries,initialYear);
       updateSearchVisibility();
       group.addEventListener('change',()=>{updateSearchVisibility(); updateConcepts(); renderComparison();});
-      search.addEventListener('input',filterConcepts);
-      concept.addEventListener('change',()=>{if(!concept.value) return; current=concept.value; updateYears(year.value); renderComparison();});
+      concept.addEventListener('change',()=>{current=concept.value; updateYears(year.value); renderComparison();});
       year.addEventListener('change',renderComparison);
       return ()=>{
         const {nombre,puntos}=series();
@@ -1043,11 +1136,14 @@
         caption:'Approximate equivalent',
         method:'Nominal amounts from each year, without adjusting for inflation. This compares the scale of the amounts.',
       })) get(id).textContent=label;
-      for(const [field,label] of Object.entries({group:'Category',series:'Concept',year:'Year'})){
+      for(const element of root.querySelectorAll('.compare-concept-label')) element.textContent='Concept';
+      for(const [field,label] of Object.entries({group:'Category',year:'Year'})){
         for(const element of root.querySelectorAll(`label[for$="-${field}"]`)) element.textContent=label;
       }
       for(const input of root.querySelectorAll('.compare-search')) input.placeholder='Search concept…';
-      for(const label of root.querySelectorAll('.compare-search-label')) label.textContent='Search concept';
+      for(const element of root.querySelectorAll('.compare-empty')) element.textContent='No results';
+      for(const element of root.querySelectorAll('[role="listbox"]')) element.setAttribute('aria-label','Concepts');
+      for(const element of root.querySelectorAll('.compare-scope')) element.textContent='Central State budget figures, not all public administrations.';
       for(const item of root.querySelectorAll('.compare-source summary')) item.textContent='Source and scope';
       for(const link of root.querySelectorAll('.compare-source a')) link.textContent='View source';
     }

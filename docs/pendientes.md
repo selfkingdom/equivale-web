@@ -43,3 +43,7 @@
 ## EQ-013
 
 **Media · Cerrado · «Generar imagen» en móvil.** Antes descargaba con una URL `data:` y avisaba de éxito aunque fallase, y en iOS no se guardaba. Ahora usa un Blob, la hoja de compartir o una vista previa, con mensajes fieles al resultado. Implementado en la rama local `claude/EQ-012-comparador-buscador` (5.20.0). Probado en local a 390 y 1280 píxeles. Publicado el 10 de diciembre de 2026 en `261ecf5` (5.20.0) con aprobación de Jorge. Jorge confirmó el 10 de diciembre de 2026, con la versión publicada, que la generación de imagen funciona en su móvil. Guarda relación con el diagnóstico EQ-011 (handoff de Codex del 7 de diciembre de 2026). [Código](../index.html)
+
+## EQ-014
+
+**Media · Pendiente de aprobación · Comparador: catálogo reducido y buscador con lista.** El catálogo de impuestos y gasto público tenía demasiadas series y el buscador filtraba un desplegable cerrado, sin resultados visibles al escribir. Implementado por Claude Code en la rama local `claude/EQ-014-comparador` (5.21.0). Probado en local con Playwright y Edge a 390 y 1280 píxeles. No publicado. Cierra cuando Jorge lo apruebe, se publique y lo pruebe en su móvil. Una copia local sin seguimiento de documentación antigua usa EQ-014 para la pestaña «Ejecutado»; en este registro el identificador estaba libre. [Código](../index.html)

@@ -1,10 +1,10 @@
 # Estado actual
 
-Última revisión documental: 10 de diciembre de 2026.
+Última revisión documental: 11 de diciembre de 2026.
 
 | Aspecto | Estado verificado |
 |---|---|
-| Código | `main` está en `e70b3a8` y declara `5.20.1` en el [HTML](../index.html), publicada el 10 de diciembre de 2026 con aprobación de Jorge ([EQ-012](pendientes.md#eq-012), [EQ-013](pendientes.md#eq-013)). La 5.20.1 añade sinónimos al buscador del Comparador. Antes, el HTML declaraba `5.19.0`. La atribución de «Compartir en X» usa `@equivaleweb`. |
+| Código | La rama local `claude/EQ-014-comparador` declara `5.21.0` en el [HTML](../index.html): implementada por Claude Code, probada en local, pendiente de aprobación de Jorge y no publicada ([EQ-014](pendientes.md#eq-014)). La versión publicada es `5.20.1` (`e70b3a8`), el 10 de diciembre de 2026 con aprobación de Jorge ([EQ-012](pendientes.md#eq-012), [EQ-013](pendientes.md#eq-013)). La 5.20.1 añade sinónimos al buscador del Comparador. Antes, el HTML declaraba `5.19.0`. La atribución de «Compartir en X» usa `@equivaleweb`. |
 | Visibilidad | [Repositorio público](https://github.com/selfkingdom/equivale-web). |
 | Funcionalidades implementadas | Conversor y tarjetas para compartir, histórico comparativo, reto diario, contacto y colaboración. Consulta [Arquitectura](arquitectura.md). |
 | Pruebas iniciales | Compilación en memoria de cinco bloques JavaScript, comprobación de valores y años duplicados en 824 observaciones y generación v3 del reto del 22 de noviembre de 2026 al 31 de diciembre de 2036. Las comprobaciones pasaron. Interacción en navegador y recepción de envíos externos pendientes de prueba. |
