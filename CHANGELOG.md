@@ -7,7 +7,7 @@
 - Sustituye el buscador sobre un desplegable cerrado por un campo con lista visible. Busca a la vez en impuestos y gasto, indica el grupo, ordena por relevancia, admite toque, ratón y teclado, y no cambia el resultado hasta elegir.
 - En los sinónimos del buscador solo cuenta el comienzo de palabra: «iva» ya no encuentra las pensiones por «contributivas». Los términos de las series retiradas pasan a la política que las contiene (becas a Educación, dependencia a Servicios sociales, ingreso mínimo vital a Otras prestaciones económicas).
 - Al cambiar de categoría a impuestos o gasto público se selecciona el total.
-- Estado: implementada por Claude Code y probada en local. Pendiente de aprobación de Jorge. No publicada.
+- Estado: implementada por Claude Code y probada en local. Aprobada por Jorge («sí, publícalo») y publicada el 12 de diciembre de 2026.
 
 ## 5.20.1 · 10 de diciembre de 2026
 

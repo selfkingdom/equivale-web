@@ -4,7 +4,7 @@
 
 - **Implementado:** por Claude Code. Versión 5.21.0 en la rama local `claude/EQ-014-comparador`: lista blanca de conceptos de impuestos y gasto del Estado y un buscador con lista visible. [Pendientes](pendientes.md#eq-014)
 - **Probado:** en local con Playwright y Edge a 390 y 1280 píxeles (categorías, búsquedas, selección por toque, clic y teclado). Validador y sus siete pruebas sin errores. Sin probar en un móvil real, con teclado en pantalla ni con lector de pantalla.
-- **Aprobado:** pendiente de Jorge. **Publicado:** no. [Historial](../CHANGELOG.md)
+- **Aprobado:** Jorge, 12-12-2026 («sí, publícalo»). **Publicado:** sí, el 12-12-2026 (`a147eb2`); equivale.net sirve el mismo HTML. [Historial](../CHANGELOG.md)
 
 ## 2026-12-10 · Sinónimos en el buscador del Comparador (EQ-012)
 
