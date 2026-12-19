@@ -47,3 +47,7 @@
 ## EQ-014
 
 **Media · Publicado, pendiente de prueba en móvil · Comparador: catálogo reducido y buscador con lista.** El catálogo de impuestos y gasto público tenía demasiadas series y el buscador filtraba un desplegable cerrado, sin resultados visibles al escribir. Implementado por Claude Code en la rama local `claude/EQ-014-comparador` (5.21.0). Probado en local con Playwright y Edge a 390 y 1280 píxeles. Aprobado por Jorge y publicado el 12-12-2026. Cierra cuando Jorge lo pruebe en su móvil. Una copia local sin seguimiento de documentación antigua usa EQ-014 para la pestaña «Ejecutado»; en este registro el identificador estaba libre. [Código](../index.html)
+
+## EQ-015
+
+**Media · Abierto · Gasto público del conversor con ejecución de 2025.** Regla de Jorge (19 de diciembre de 2026): el gasto público anual se compara con el último año completo cerrado y con gasto ejecutado. Nueve de las diez partidas están actualizadas en la rama local `claude/EQ-015-gasto-ejecutado-2025` (5.22.0), pendientes de aprobación y publicación. Falta `cooperacion`: su referencia de 2023 (997,4 M€) suma el Ministerio de Asuntos Exteriores y la AECID, y las cuentas de 2025 de la AECID figuran como «Pendiente TCU» en el [registro de la IGAE](https://www.pap.hacienda.gob.es/Recuenta/Views/Buscador.aspx?modulo=6&refer=E%7C12302%7CR%7C2025). Cierra al publicar las nueve y resolver cooperación. [Código](../index.html)

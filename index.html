@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="equivale-version" content="5.21.0">
+  <meta name="equivale-version" content="5.22.0">
   <meta name="theme-color" content="#f7f7f4">
   <link rel="canonical" href="https://equivale.net/">
   <meta name="description" content="Convierte cualquier cantidad en gasto público, inversiones, bienes y eventos. Una cifra, una comparación.">
@@ -593,16 +593,16 @@
     substackUrl: 'https://substack.com/@selfkingdom',
   };
   const PARTIDAS = Object.freeze({
-    pensiones:{ nombre:'pensiones contributivas', anual:14_540_000_000*14, anio:'2026', tipo:'estimación basada en nómina oficial de octubre', fuente:'https://www.inclusion.gob.es/es/w/la-pension-media-del-sistema-de-la-seguridad-social-alcanza-los-1.376-1-euros-en-octubre-un-4-6-mas-alta-que-hace-un-ano', nota:'Estimación a partir de la nómina mensual de octubre de 2026, multiplicada por 14 pagas.' },
-    desempleo:{ nombre:'prestaciones por desempleo', anual:21_278_019_880, anio:'2023', tipo:'presupuesto aprobado · política 25', fuente:'https://www.sepg.pap.hacienda.gob.es/Presup/PGE2023Ley/MaestroDocumentos/PGE-ROM/doc/HTM/N_23_E_R_6_2_R_1_1.HTM', nota:'Dotación presupuestaria del Estado para prestaciones por desempleo.' },
-    incapacidad:{ nombre:'incapacidad temporal y otras prestaciones', anual:16_792_938_290, anio:'2023', tipo:'presupuesto aprobado · programa 221B', fuente:'https://www.congreso.es/docu/pge2023/pge_2023-web/PGE-ROM/doc/HTM/N_23_A_R_31_2_1_G_1_2_1_1.HTM', nota:'Incluye incapacidad temporal y otras prestaciones económicas.' },
-    empleo:{ nombre:'fomento del empleo', anual:8_028_785_390, anio:'2023', tipo:'presupuesto aprobado · política 24', fuente:'https://www.sepg.pap.hacienda.gob.es/Presup/PGE2023Ley/MaestroDocumentos/PGE-ROM/doc/HTM/N_23_E_R_6_2_R_1_1.HTM', nota:'Incluye medidas de inserción, formación y fomento del empleo.' },
-    imv:{ nombre:'ingreso mínimo vital y prestaciones familiares', anual:4_193_128_430, anio:'2023', tipo:'presupuesto aprobado · programa 221A', fuente:'https://www.congreso.es/docu/pge2023/pge_2023-web/PGE-ROM/doc/HTM/N_23_A_R_31_2_1_G_1_2_1_1.HTM', nota:'Engloba IMV y prestaciones familiares.' },
-    dependencia:{ nombre:'atención a la dependencia', anual:3_522_300_750, anio:'2023', tipo:'presupuesto aprobado', fuente:'https://www.sepg.pap.hacienda.gob.es/Presup/PGE2023Ley/MaestroDocumentos/PGE-ROM/doc/HTM/N_23_E_R_31_2_1_G_1_1_1231I_P.HTM', nota:'Financiación estatal para autonomía personal y dependencia.' },
-    vivienda:{ nombre:'vivienda y rehabilitación', anual:3_471_605_650, anio:'2023', tipo:'presupuesto aprobado · política 26', fuente:'https://www.sepg.pap.hacienda.gob.es/Presup/PGE2023Ley/MaestroDocumentos/PGE-ROM/doc/HTM/N_23_E_R_6_2_R_1_1.HTM', nota:'Incluye ayudas, inversión y financiación vinculada a vivienda.' },
-    becas:{ nombre:'becas y ayudas a estudiantes', anual:2_599_719_240, anio:'2023', tipo:'presupuesto aprobado · programa 323M', fuente:'https://www.boe.es/buscar/act.php?id=BOE-A-2022-22128', nota:'Programa agregado de becas y ayudas a estudiantes.' },
+    pensiones:{ nombre:'pensiones contributivas', anual:182_526_000_000, anio:'2025', tipo:'gasto ejecutado · Seguridad Social', fuente:'https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/inclusion/paginas/2026/310326-seguridad-social-deficit-pib.aspx', nota:'Gasto de la Seguridad Social en pensiones contributivas en 2025, según la ejecución a 31 de diciembre. No incluye las pensiones de clases pasivas.' },
+    desempleo:{ nombre:'prestaciones por desempleo', anual:18_080_168_493.84, anio:'2025', tipo:'gasto ejecutado · política 25', fuente:'https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/rcasp/Documents/C.G.E.%202025.pdf#page=171', nota:'Obligaciones reconocidas netas en 2025 de la política de desempleo del Estado, según la Cuenta General del Estado.' },
+    incapacidad:{ nombre:'incapacidad temporal y otras prestaciones', anual:23_797_970_000, anio:'2025', tipo:'gasto ejecutado · Seguridad Social', fuente:'https://www.seg-social.es/descarga/es/99SISTEMA_25.pdf', nota:'Obligaciones reconocidas en 2025 por subsidios y otras prestaciones contributivas. Incluye incapacidad temporal (18.385 M€), nacimiento y cuidado de menor (4.664 M€) y otras prestaciones.' },
+    empleo:{ nombre:'fomento del empleo', anual:7_223_655_055.91, anio:'2025', tipo:'gasto ejecutado · política 24', fuente:'https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/rcasp/Documents/C.G.E.%202025.pdf#page=171', nota:'Obligaciones reconocidas netas en 2025. Incluye medidas de inserción, formación y fomento del empleo.' },
+    imv:{ nombre:'ingreso mínimo vital y prestaciones familiares', anual:6_262_000_000, anio:'2025', tipo:'gasto ejecutado · Seguridad Social', fuente:'https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/inclusion/paginas/2026/310326-seguridad-social-deficit-pib.aspx', nota:'Engloba IMV y prestaciones familiares. Ejecución de la Seguridad Social a 31 de diciembre de 2025.' },
+    dependencia:{ nombre:'atención a la dependencia', anual:4_054_595_796.36, anio:'2025', tipo:'gasto ejecutado · programa 3134 del Imserso', fuente:'https://www.seg-social.es/wps/wcm/connect/wss/3efc4e9b-3f5c-44dd-951b-9b745aca0dca/05_TOMO+V_03_IMSERSO.pdf?MOD=AJPERES#page=38', nota:'Obligaciones reconocidas netas del Imserso en 2025 para autonomía personal y dependencia. Es la aportación estatal: no incluye el gasto propio de las comunidades autónomas.' },
+    vivienda:{ nombre:'vivienda y rehabilitación', anual:4_742_384_447.56, anio:'2025', tipo:'gasto ejecutado · política 26', fuente:'https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/rcasp/Documents/C.G.E.%202025.pdf#page=171', nota:'Obligaciones reconocidas netas en 2025. Incluye ayudas, inversión y financiación vinculada a vivienda; 3.300 M€ corresponden a una línea de préstamos del ICO para vivienda social.' },
+    becas:{ nombre:'becas y ayudas a estudiantes', anual:2_654_981_000, anio:'2025', tipo:'gasto ejecutado · programa 323M', fuente:'https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2012-25.pdf#page=103', nota:'Obligaciones reconocidas netas del Ministerio de Educación en 2025, según el avance de la IGAE a 31 de diciembre. No incluye las becas propias de las comunidades autónomas.' },
     cooperacion:{ nombre:'cooperación para el desarrollo', anual:997_403_190, anio:'2023', tipo:'presupuesto aprobado', fuente:'https://www.congreso.es/docu/pge2023/pge_2023-web/PGE-ROM/doc/HTM/N_23_A_R_31_112_1_1_2_3.HTM', nota:'Programa 143A del Ministerio de Asuntos Exteriores.' },
-    migracion:{ nombre:'programas de atención a inmigrantes', anual:750_626_820, anio:'2023', tipo:'presupuesto aprobado', fuente:'https://www.sepg.pap.hacienda.gob.es/Presup/PGE2023Ley/MaestroDocumentos/PGE-ROM/doc/HTM/N_23_E_R_31_132_1_1_3_1.HTM', nota:'Acciones y programas en favor de los inmigrantes.' }
+    migracion:{ nombre:'programas de atención a inmigrantes', anual:1_257_627_000, anio:'2025', tipo:'gasto ejecutado · programa 231H', fuente:'https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2012-25.pdf#page=110', nota:'Obligaciones reconocidas netas del Estado en 2025 en acciones en favor de los inmigrantes, según el avance de la IGAE a 31 de diciembre.' }
   });
   const EDIFICIOS = Object.freeze({
     bernabeu:{ nombre:'reformas del Santiago Bernabéu', selector:'Reforma del Santiago Bernabéu', coste:1_407_700_000, anio:'2026', tipo:'inversión acumulada en remodelación', fuente:'https://www.realmadrid.com/es-ES/noticias/club/actualidad/el-real-madrid-cierra-la-temporada-2025-2026-con-los-mayores-ingresos-y-el-mayor-ebitda-de-su-historia-28-07-2026', nota:'Inversión acumulada de 1.407,7 M€ comunicada por el club al formular cuentas 2025/26 el 28 de julio de 2026; no coste de construcción original ni liquidación final.'},
@@ -842,7 +842,7 @@
       pge_incapacidad:['pge_incapacidad','incapacidad'],
       pge_dependencia:['pge_dependencia','dependencia'],
       pge_becas:['pge_becas','becas'],
-      pge_migracion:['migracion','pge_migracion'],
+      pge_migracion:['pge_migracion','migracion'],
       pge_no_contributivas:['pge_no_contributivas','no_contributivas'],
       pge_imv:['pge_imv','imv','ss_imv'],
       pge_contributivas:['pge_contributivas','ss_pensiones','ejec_pensiones'],

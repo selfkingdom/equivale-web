@@ -1,5 +1,12 @@
 # Diario de desarrollo
 
+## 2026-12-19 · Gasto ejecutado de 2025 en el conversor (EQ-015)
+
+- **Implementado:** por Claude Code. Versión 5.22.0 en la rama local `claude/EQ-015-gasto-ejecutado-2025`: nueve partidas de gasto público pasan a gasto ejecutado de 2025. Cooperación queda [pendiente](pendientes.md#eq-015).
+- **Probado:** cifras cotejadas con los documentos oficiales enlazados en cada ficha, validador de datos y sus pruebas, y comparación del Histórico antes y después.
+- **Aprobado:** pendiente. Jorge encargó el cambio; falta su visto bueno a la tabla de cifras.
+- **Publicado:** no.
+
 ## 2026-12-11 · Catálogo reducido y buscador con lista en el Comparador (EQ-014)
 
 - **Implementado:** por Claude Code. Versión 5.21.0 en la rama local `claude/EQ-014-comparador`: lista blanca de conceptos de impuestos y gasto del Estado y un buscador con lista visible. [Pendientes](pendientes.md#eq-014)
