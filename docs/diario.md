@@ -1,5 +1,12 @@
 # Diario de desarrollo
 
+## 2026-12-23 · Publicación de la 5.22.0 (EQ-015)
+
+- **Revisado:** Codex no encontró errores de funcionamiento. Se corrigieron dos detalles de redacción en `ae1a51c`; ninguna cifra cambió.
+- **Probado:** validador y pruebas, y el conversor a 375 píxeles con «Generar imagen».
+- **Aprobado:** Jorge, el 23 de diciembre de 2026 («sí, hazlo todo»).
+- **Publicado:** `main` en `ae1a51c`. equivale.net sirve 5.22.0 y su HTML coincide con el del commit (SHA-256 igual tras normalizar a LF).
+
 ## 2026-12-19 · Gasto ejecutado de 2025 en el conversor (EQ-015)
 
 - **Implementado:** por Claude Code. Versión 5.22.0 en la rama local `claude/EQ-015-gasto-ejecutado-2025`: nueve partidas de gasto público pasan a gasto ejecutado de 2025. Cooperación queda [pendiente](pendientes.md#eq-015).

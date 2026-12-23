@@ -5,7 +5,8 @@
 - El conversor usa gasto ejecutado de 2025 en nueve de las diez partidas de gasto público: pensiones, desempleo, incapacidad, empleo, ingreso mínimo vital, dependencia, vivienda, becas e inmigración. Antes usaba presupuesto aprobado de 2023 y, en pensiones, una estimación de 2026. Cada cifra enlaza su fuente oficial (IGAE, Seguridad Social o Imserso).
 - Cooperación para el desarrollo conserva el presupuesto de 2023: las cuentas de 2025 de la AECID aún no se pueden consultar.
 - El Histórico muestra el gasto ejecutado de 2025 en incapacidad, dependencia, becas e inmigración, en lugar del presupuesto prorrogado.
-- Estado: implementada por Claude Code y probada en local. Pendiente de aprobación de Jorge y de publicación.
+- Revisada por Codex el 23 de diciembre de 2026: sin errores de funcionamiento; se corrigieron dos detalles de redacción (`ae1a51c`).
+- Estado: implementada por Claude Code y probada en local, también a 375 píxeles. Aprobada por Jorge («sí, hazlo todo») y publicada el 23 de diciembre de 2026 (`main` en `ae1a51c`; equivale.net sirve 5.22.0 con el mismo HTML).
 
 ## 5.21.0 · 11 de diciembre de 2026
 
